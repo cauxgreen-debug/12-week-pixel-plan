@@ -1,0 +1,3210 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12 週計畫儀表板｜復古點陣星夜工作站</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+TC:wght@400;500;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   Twilight Pixel OS — 12-Week Plan Workstation
+   點陣復古視窗 × 星夜暮雲配色 × Motion Prompt #052 手風琴
+   ========================================================= */
+:root {
+  --bg: #17152b;
+  --bg-deep: #100e20;
+  --paper: #221e3e;
+  --surface: #302857;
+  --surface-2: #3d3169;
+  --line: #6b5999;
+  --line-soft: #483b72;
+  --ink-shadow: #0b0918;
+  --ink: #fdf4e3;
+  --muted: #c2b5dc;
+  --accent: #f497a9;
+  --accent-strong: #e06d8c;
+  --gold: #ffd479;
+  --icon-gold: #ffd479;
+  --peach: #f5ab78;
+  --acc-blue: #8ec5fc;
+  --acc-border-open: #7db4f0;
+  --acc-bg-open: #27264d;
+  --dither-dot: rgba(244, 151, 169, 0.16);
+  --dither-grid: rgba(142, 197, 252, 0.08);
+  --titlebar-grad: linear-gradient(90deg, #3c2e6b 0%, #6d417a 52%, #b76385 100%);
+  --hero-grad: linear-gradient(135deg, #251f49 0%, #4a326f 48%, #8f4d7b 82%, #d88386 100%);
+  --font-px: 'Silkscreen', 'DotGothic16', monospace;
+  --font-cjk-px: 'DotGothic16', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  --font-body: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  --ease-acc: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+body.light {
+  --bg: #ebe6f8;
+  --bg-deep: #ddd5f2;
+  --paper: #fbf9ff;
+  --surface: #e4dcf6;
+  --surface-2: #d6caf0;
+  --line: #7a68a6;
+  --line-soft: #bfb2de;
+  --ink-shadow: #2b214c;
+  --ink: #221b40;
+  --muted: #5a4d7d;
+  --accent: #c94874;
+  --accent-strong: #a7345d;
+  --gold: #8f4e0c;
+  --icon-gold: #d47f17;
+  --peach: #c96832;
+  --acc-blue: #2e64cc;
+  --acc-border-open: #5b8ef0;
+  --acc-bg-open: #f1f5ff;
+  --dither-dot: rgba(122, 104, 166, 0.18);
+  --dither-grid: rgba(46, 100, 204, 0.06);
+  --titlebar-grad: linear-gradient(90deg, #9f96df 0%, #c897d4 58%, #f0b1be 100%);
+  --hero-grad: linear-gradient(135deg, #352b63 0%, #664488 52%, #b9648a 85%, #e69d85 100%);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font: 15px/1.7 var(--font-body);
+  font-variant-numeric: tabular-nums;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(var(--dither-dot) 1.25px, transparent 1.25px),
+    radial-gradient(var(--dither-grid) 1.25px, transparent 1.25px),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+  background-size: 16px 16px, 16px 16px, 100% 100%;
+  background-position: 0 0, 8px 8px, 0 0;
+  background-attachment: fixed;
+  padding-bottom: 72px;
+}
+
+svg {
+  max-width: 100%;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.px-art {
+  shape-rendering: crispEdges;
+  image-rendering: pixelated;
+}
+
+/* ---------- Main Window Shell ---------- */
+main {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+}
+
+.os-window {
+  background: var(--paper);
+  border: 2px solid var(--line);
+  box-shadow: 6px 6px 0 var(--ink-shadow);
+  position: relative;
+}
+
+.os-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  background: var(--titlebar-grad);
+  border-bottom: 2px solid var(--line);
+  color: #fffaf0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle dot-matrix dither strip on titlebar */
+.os-titlebar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+  background-size: 4px 4px;
+  opacity: 0.45;
+}
+
+.os-titlebar > * {
+  position: relative;
+  z-index: 1;
+}
+
+.os-title-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.os-dots {
+  display: inline-flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.os-dots i {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #1a1536;
+  background: var(--gold);
+}
+
+.os-dots i:nth-child(2) { background: var(--accent); }
+.os-dots i:nth-child(3) { background: var(--acc-blue); }
+
+.os-title-text {
+  font-family: var(--font-px);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-shadow: 2px 2px 0 rgba(16, 14, 32, 0.55);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.light .os-title-text {
+  color: #211a3e;
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.os-win-btns {
+  display: inline-flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.os-win-btn {
+  width: 22px;
+  height: 22px;
+  min-height: 22px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink-shadow);
+  box-shadow: inset -2px -2px 0 var(--surface-2), inset 2px 2px 0 rgba(255, 255, 255, 0.2);
+  font-family: var(--font-px);
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.os-win-btn:hover {
+  background: var(--accent);
+  color: #17152b;
+  transform: none;
+  box-shadow: none;
+}
+
+.os-body {
+  padding: 20px 24px 28px;
+}
+
+/* ---------- Retro Ticker Bar (Image 1 inspiration) ---------- */
+.ticker-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  margin-bottom: 18px;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  box-shadow: 3px 3px 0 var(--ink-shadow);
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+
+.ticker-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ticker-badge {
+  font-family: var(--font-px);
+  font-size: 11px;
+  padding: 2px 8px;
+  background: var(--accent);
+  color: #17152b;
+  border: 2px solid var(--ink-shadow);
+  white-space: nowrap;
+}
+
+body.light .ticker-badge {
+  color: #fff;
+}
+
+.ticker-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+
+.ticker-eq i {
+  display: block;
+  width: 3px;
+  background: var(--gold);
+  animation: eq-bounce 1.6s steps(4) infinite alternate;
+}
+
+.ticker-eq i:nth-child(1) { height: 6px; animation-delay: 0s; }
+.ticker-eq i:nth-child(2) { height: 13px; animation-delay: 0.25s; background: var(--accent); }
+.ticker-eq i:nth-child(3) { height: 9px; animation-delay: 0.5s; background: var(--acc-blue); }
+.ticker-eq i:nth-child(4) { height: 14px; animation-delay: 0.75s; }
+
+@keyframes eq-bounce {
+  0% { transform: scaleY(0.45); transform-origin: bottom; }
+  100% { transform: scaleY(1); transform-origin: bottom; }
+}
+
+/* ---------- Typography & Controls ---------- */
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--font-cjk-px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+}
+
+h1 {
+  font-size: clamp(26px, 3.2vw, 38px);
+}
+
+h2 {
+  font-size: clamp(19px, 2.2vw, 23px);
+}
+
+h3 {
+  font-size: 17px;
+}
+
+p {
+  margin: 6px 0;
+}
+
+small, .muted {
+  color: var(--muted);
+}
+
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  border-radius: 0;
+  padding: 8px 14px;
+  min-height: 40px;
+  box-shadow: 3px 3px 0 var(--ink-shadow);
+  transition: transform 0.1s steps(2), box-shadow 0.1s steps(2), background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+button:hover {
+  border-color: var(--accent);
+  background: var(--surface-2);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink-shadow);
+}
+
+button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink-shadow);
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px dashed var(--gold);
+  outline-offset: 2px;
+}
+
+button.primary {
+  background: var(--accent);
+  color: #17152b;
+  border-color: var(--ink-shadow);
+  font-weight: 700;
+}
+
+body.light button.primary {
+  color: #fff;
+}
+
+button.primary:hover {
+  background: var(--gold);
+  color: #17152b;
+  border-color: var(--ink-shadow);
+}
+
+button.ai-btn {
+  background: var(--surface-2);
+  border-color: var(--gold);
+  color: var(--gold);
+  font-weight: 700;
+}
+
+body.light button.ai-btn {
+  background: #fff4df;
+  border-color: var(--gold);
+  color: #8f4f0b;
+}
+
+button.ai-btn:hover {
+  background: var(--gold);
+  color: #17152b;
+  border-color: var(--ink-shadow);
+}
+
+button.danger:hover {
+  border-color: #ff6b81;
+  color: #ff9aab;
+}
+
+body.light button.danger:hover {
+  color: #b52445;
+}
+
+button.toggle[aria-pressed="true"] {
+  border-color: var(--acc-blue);
+  color: var(--acc-blue);
+  background: var(--acc-bg-open);
+}
+
+input, textarea, select {
+  width: 100%;
+  max-width: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  border-radius: 0;
+  padding: 8px 10px;
+  box-shadow: inset 2px 2px 0 rgba(11, 9, 24, 0.35);
+}
+
+body.light input, body.light textarea, body.light select {
+  background: #ffffff;
+  box-shadow: inset 2px 2px 0 rgba(43, 33, 76, 0.1);
+}
+
+textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  cursor: pointer;
+  box-shadow: none;
+}
+
+input[type="range"] {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+label > input,
+label > textarea,
+label > select {
+  display: block;
+  color: var(--ink);
+  margin-top: 5px;
+}
+
+/* ---------- Sample Banner ---------- */
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  background: var(--surface);
+  border: 2px solid var(--gold);
+  box-shadow: 4px 4px 0 var(--ink-shadow);
+  font-size: 14px;
+}
+
+.banner-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Header ---------- */
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.week-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: var(--surface);
+  border: 2px solid var(--gold);
+  box-shadow: 3px 3px 0 var(--ink-shadow);
+  color: var(--gold);
+  font-family: var(--font-cjk-px);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.header-fields {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  margin-top: 16px;
+}
+
+.header-fields label {
+  width: 210px;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 16px 0 20px;
+}
+
+.controls button {
+  font-size: 13px;
+  padding: 7px 12px;
+}
+
+/* ---------- Pixel Twilight Hero ---------- */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px 26px;
+  background: var(--hero-grad);
+  border: 2px solid var(--line);
+  box-shadow: 4px 4px 0 var(--ink-shadow);
+  color: #fffaf0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Pixel halftone dither overlay on hero */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(255, 244, 227, 0.25) 1px, transparent 1px),
+    radial-gradient(rgba(255, 212, 121, 0.35) 1.5px, transparent 1.5px);
+  background-size: 8px 8px, 64px 52px;
+  background-position: 0 0, 14px 18px;
+  opacity: 0.45;
+}
+
+.hero-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.hero-kicker {
+  display: inline-block;
+  font-family: var(--font-px);
+  font-size: 11px;
+  padding: 2px 8px;
+  margin: 0 0 8px;
+  background: rgba(16, 14, 32, 0.55);
+  border: 1px solid rgba(255, 212, 121, 0.7);
+  color: var(--gold);
+  letter-spacing: 0.06em;
+}
+
+.hero h2 {
+  font-size: clamp(22px, 2.8vw, 32px);
+  color: #fffdf8;
+  text-shadow: 2px 2px 0 rgba(16, 14, 32, 0.65);
+}
+
+.hero p {
+  color: #f6eaff;
+}
+
+.hero-note {
+  font-weight: 500;
+  color: #ffe8b8;
+  margin-bottom: 0;
+}
+
+.hero-art {
+  width: 172px;
+  flex: 0 0 172px;
+  filter: drop-shadow(4px 4px 0 rgba(11, 9, 24, 0.55));
+}
+
+.hero-count {
+  white-space: nowrap;
+}
+
+/* ---------- Pixel Segmented Progress Bar ---------- */
+.progress,
+.hero-progress {
+  position: relative;
+  height: 16px;
+  margin: 12px 0;
+  background: rgba(16, 14, 32, 0.55);
+  border: 2px solid var(--line);
+  padding: 2px;
+}
+
+body.light .progress {
+  background: var(--surface);
+}
+
+.hero-progress {
+  max-width: 520px;
+  border-color: rgba(255, 244, 227, 0.65);
+}
+
+.progress span,
+.hero-progress span {
+  display: block;
+  height: 100%;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      var(--accent) 0 8px,
+      transparent 8px 10px
+    );
+  transition: width 0.3s var(--ease-acc);
+}
+
+.hero-progress span {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      var(--gold) 0 8px,
+      transparent 8px 10px
+    );
+}
+
+.progress i {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  left: 85%;
+  border-left: 2px dashed var(--gold);
+}
+
+body.light .progress i {
+  border-left-color: var(--ink);
+}
+
+/* ---------- KPI Row ---------- */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0 24px;
+}
+
+.kpi {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  box-shadow: 3px 3px 0 var(--ink-shadow);
+  padding: 14px 16px;
+  position: relative;
+}
+
+.kpi::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+}
+
+.kpi:nth-child(2)::after { background: var(--acc-blue); }
+.kpi:nth-child(3)::after { background: var(--accent); }
+.kpi:nth-child(4)::after { background: var(--peach); }
+
+.kpi strong {
+  display: block;
+  font-family: var(--font-px);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  font-size: 24px;
+  line-height: 1.3;
+  margin: 4px 0 2px;
+  color: var(--gold);
+}
+
+body.light .kpi strong {
+  color: var(--accent);
+}
+
+.kpi small {
+  display: block;
+  font-size: 12px;
+}
+
+/* ---------- Navigation Tabs (Retro OS Folder Tabs) ---------- */
+nav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  border-bottom: 2px solid var(--line);
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+nav button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  margin-bottom: -2px;
+  background: var(--bg-deep);
+  border: 2px solid var(--line-soft);
+  border-bottom-color: var(--line);
+  box-shadow: none;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+nav button:hover {
+  transform: none;
+  box-shadow: none;
+  color: var(--ink);
+  border-color: var(--line);
+  background: var(--surface);
+}
+
+nav button[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  border-color: var(--line);
+  border-bottom-color: var(--surface);
+  box-shadow: inset 0 3px 0 var(--accent);
+}
+
+#panel {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-top: 0;
+  padding: 24px;
+  box-shadow: 4px 4px 0 var(--ink-shadow);
+}
+
+/* ---------- Sections & Layout Grids ---------- */
+.section {
+  border-top: 2px dashed var(--line-soft);
+  padding: 22px 0 0;
+  margin-top: 24px;
+}
+
+.section:first-child {
+  border-top: 0;
+  padding-top: 0;
+  margin-top: 0;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pixel-pill {
+  font-family: var(--font-px);
+  font-size: 11px;
+  padding: 2px 7px;
+  background: var(--paper);
+  border: 2px solid var(--line);
+  color: var(--gold);
+}
+
+body.light .pixel-pill {
+  color: var(--accent);
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(0, 2.2fr);
+  gap: 28px;
+}
+
+.intro > *, .grid > *, .rowhead > *, .tactic > * {
+  min-width: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+}
+
+.grid.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.row {
+  background: var(--paper);
+  border: 2px solid var(--line-soft);
+  padding: 14px 16px;
+  margin-top: 10px;
+}
+
+.rowhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.actions button {
+  font-size: 13px;
+  padding: 5px 10px;
+  min-height: 34px;
+}
+
+/* =========================================================
+   Motion Prompt #052 — Goal Accordion (アコーディオン)
+   - Open: 350ms easeInOutCubic (cubic-bezier(0.65, 0, 0.35, 1))
+   - Close: 320ms easeInOutCubic
+   - Content clipped to row & fades in with opacity 0 -> 1
+   - Chevron rotates 180deg, border turns light blue, heading turns blue
+   ========================================================= */
+.acc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.acc-item {
+  background: var(--paper);
+  border: 2px solid var(--line);
+  box-shadow: 3px 3px 0 var(--ink-shadow);
+  transition:
+    border-color 320ms var(--ease-acc),
+    background-color 320ms var(--ease-acc),
+    box-shadow 320ms var(--ease-acc);
+}
+
+.acc-item.is-open {
+  border-color: var(--acc-border-open);
+  background: var(--acc-bg-open);
+  box-shadow: 4px 4px 0 var(--ink-shadow), 0 0 0 1px var(--acc-border-open);
+  transition:
+    border-color 350ms var(--ease-acc),
+    background-color 350ms var(--ease-acc),
+    box-shadow 350ms var(--ease-acc);
+}
+
+.acc-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  min-height: 50px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  text-align: left;
+  color: var(--ink);
+}
+
+.acc-head:hover {
+  background: rgba(142, 197, 252, 0.08);
+  transform: none;
+  box-shadow: none;
+  border: 0;
+}
+
+.acc-head:active {
+  transform: none;
+  box-shadow: none;
+}
+
+.acc-head-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.acc-num {
+  font-family: var(--font-px);
+  font-size: 11px;
+  padding: 2px 6px;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  color: var(--muted);
+  flex-shrink: 0;
+  transition: border-color 320ms var(--ease-acc), color 320ms var(--ease-acc);
+}
+
+.acc-item.is-open .acc-num {
+  border-color: var(--acc-border-open);
+  color: var(--acc-blue);
+  transition: border-color 350ms var(--ease-acc), color 350ms var(--ease-acc);
+}
+
+.acc-title {
+  font-family: var(--font-cjk-px);
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 320ms var(--ease-acc);
+}
+
+.acc-item.is-open .acc-title {
+  color: var(--acc-blue);
+  transition: color 350ms var(--ease-acc);
+}
+
+.acc-cat {
+  font-size: 12px;
+  padding: 1px 8px;
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.acc-head-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.acc-pct {
+  font-family: var(--font-px);
+  font-size: 12px;
+  color: var(--gold);
+}
+
+body.light .acc-pct {
+  color: var(--accent);
+}
+
+.acc-chev {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--muted);
+  transform: rotate(0deg);
+  transition:
+    transform 320ms var(--ease-acc),
+    color 320ms var(--ease-acc);
+}
+
+.acc-item.is-open .acc-chev {
+  transform: rotate(180deg);
+  color: var(--acc-blue);
+  transition:
+    transform 350ms var(--ease-acc),
+    color 350ms var(--ease-acc);
+}
+
+.acc-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 320ms var(--ease-acc);
+}
+
+.acc-item.is-open .acc-body {
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 350ms var(--ease-acc);
+}
+
+.acc-clip {
+  overflow: hidden;
+}
+
+.acc-inner {
+  padding: 0 16px 16px;
+  border-top: 2px dashed var(--line-soft);
+  opacity: 0;
+  transition: opacity 320ms var(--ease-acc);
+}
+
+.acc-item.is-open .acc-inner {
+  padding-top: 16px;
+  opacity: 1;
+  transition: opacity 350ms var(--ease-acc);
+}
+
+.goal-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.goal-progress-row input[type="range"] {
+  flex: 1;
+}
+
+.goal-progress-row input[type="number"] {
+  width: 78px;
+  text-align: center;
+}
+
+.lead-fields {
+  grid-column: 1 / -1;
+}
+
+.lead-fields .grid {
+  margin-top: 6px;
+}
+
+.acc-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line-soft);
+}
+
+/* ---------- Empty State ---------- */
+.empty-box {
+  background: var(--paper);
+  border: 2px dashed var(--line);
+  padding: 22px 18px;
+  text-align: center;
+  margin-top: 14px;
+}
+
+.empty-box p {
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+
+.empty-box .actions {
+  justify-content: center;
+}
+
+/* ---------- Details & Editors ---------- */
+.details,
+.editor,
+.note-editor {
+  background: var(--paper);
+  border: 2px solid var(--line);
+  box-shadow: 3px 3px 0 var(--ink-shadow);
+  padding: 16px;
+  margin: 14px 0;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-family: var(--font-cjk-px);
+  padding: 4px 0;
+}
+
+.editor .error {
+  color: var(--accent);
+  min-height: 1.5em;
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.editor .actions {
+  margin-top: 12px;
+}
+
+/* ---------- Week Selector ---------- */
+.weeks {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.weeks button {
+  padding: 6px 8px;
+  min-height: 46px;
+  text-align: left;
+  background: var(--paper);
+  box-shadow: 2px 2px 0 var(--ink-shadow);
+  font-size: 13px;
+}
+
+.weeks button.active {
+  background: var(--acc-bg-open);
+  border-color: var(--acc-border-open);
+  color: var(--acc-blue);
+}
+
+.weeks small {
+  display: block;
+  font-family: var(--font-px);
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+.score {
+  font-family: var(--font-px);
+  font-size: 26px;
+  color: var(--gold);
+}
+
+body.light .score {
+  color: var(--accent);
+}
+
+/* ---------- Tactics ---------- */
+.tactic {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 14px;
+  align-items: start;
+}
+
+.tactic > input[type="checkbox"] {
+  margin-top: 4px;
+}
+
+.tactic-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 4px;
+}
+
+.inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.inline input {
+  margin: 0;
+}
+
+/* ---------- Chart (Week 13) ---------- */
+.chart-wrap {
+  overflow-x: auto;
+  background: var(--paper);
+  border: 2px solid var(--line);
+  padding: 12px;
+  margin: 12px 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mobile-hint {
+  display: none;
+  font-size: 12px;
+  color: var(--acc-blue);
+  margin: 6px 0 0;
+}
+
+.chart {
+  display: block;
+  min-width: 620px;
+  width: 100%;
+  height: 270px;
+}
+
+.chart text {
+  fill: var(--muted);
+  font: 12px var(--font-px);
+}
+
+.chart .axis {
+  stroke: var(--line-soft);
+  stroke-dasharray: 3 3;
+}
+
+.chart .baseline {
+  stroke: var(--gold);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+
+.chart .segment {
+  stroke: var(--accent);
+  fill: none;
+  stroke-width: 3;
+}
+
+.chart .point {
+  fill: var(--gold);
+  stroke: var(--ink-shadow);
+  stroke-width: 2;
+}
+
+/* ---------- 12-Week Pixel Calendar ---------- */
+.calendar-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.legend {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend svg, .cal-day svg {
+  width: 22px;
+  height: 22px;
+}
+
+.calendar {
+  border: 2px solid var(--line);
+  background: var(--paper);
+  box-shadow: 3px 3px 0 var(--ink-shadow);
+}
+
+.cal-weekdays {
+  display: grid;
+  grid-template-columns: 146px repeat(7, minmax(0, 1fr));
+  text-align: center;
+  background: var(--surface-2);
+  border-bottom: 2px solid var(--line);
+  font-size: 13px;
+  font-family: var(--font-cjk-px);
+}
+
+.cal-weekdays span {
+  padding: 8px 4px;
+}
+
+.cal-row {
+  display: grid;
+  grid-template-columns: 146px minmax(0, 1fr);
+  border-top: 1px solid var(--line-soft);
+}
+
+.cal-row.current {
+  background: rgba(142, 197, 252, 0.12);
+  box-shadow: inset 4px 0 0 var(--acc-blue);
+}
+
+.cal-row.rest {
+  background: rgba(255, 212, 121, 0.12);
+  box-shadow: inset 4px 0 0 var(--gold);
+}
+
+.cal-week {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  text-align: left;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.cal-week:hover {
+  transform: none;
+  box-shadow: none;
+  background: rgba(244, 151, 169, 0.12);
+}
+
+.cal-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.cal-day {
+  min-width: 0;
+  min-height: 66px;
+  border: 0;
+  border-left: 1px solid var(--line-soft);
+  box-shadow: none;
+  background: transparent;
+  padding: 6px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  line-height: 1.3;
+  font-size: 12px;
+}
+
+.cal-day:hover {
+  transform: none;
+  box-shadow: none;
+  background: rgba(244, 151, 169, 0.14);
+}
+
+.cal-day.today > span {
+  padding: 1px 6px;
+  background: var(--accent);
+  color: #17152b;
+  font-weight: 700;
+}
+
+body.light .cal-day.today > span {
+  color: #fff;
+}
+
+.cal-day.selected {
+  background: var(--acc-bg-open);
+  box-shadow: inset 0 0 0 2px var(--acc-border-open);
+}
+
+.stamp-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.stamp-picker button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stamp-picker button[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: var(--surface-2);
+}
+
+/* ---------- AI Agent Prompt Dialog (Image 2 Retro Popup) ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(11, 9, 24, 0.72);
+  backdrop-filter: blur(2px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.modal-window {
+  width: min(760px, 100%);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: 2px solid var(--gold);
+  box-shadow: 8px 8px 0 var(--ink-shadow);
+}
+
+.modal-body {
+  padding: 18px 20px 20px;
+  overflow-y: auto;
+}
+
+.prompt-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.prompt-tabs button[aria-pressed="true"] {
+  background: var(--acc-bg-open);
+  border-color: var(--acc-border-open);
+  color: var(--acc-blue);
+  font-weight: 700;
+}
+
+.prompt-preview {
+  min-height: 230px;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
+.modal-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+/* ---------- Retro OS Taskbar (Image 2 bottom bar) ---------- */
+.taskbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  height: 46px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--surface);
+  border-top: 2px solid var(--line);
+  box-shadow: 0 -2px 0 var(--ink-shadow);
+}
+
+.taskbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.start-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 3px 12px;
+  font-family: var(--font-cjk-px);
+  font-size: 13px;
+  background: var(--paper);
+  border: 2px solid var(--line);
+  box-shadow: 2px 2px 0 var(--ink-shadow);
+}
+
+.taskbar-status {
+  font-size: 12px;
+  color: var(--gold);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.taskbar-clock {
+  font-family: var(--font-px);
+  font-size: 12px;
+  padding: 4px 10px;
+  background: var(--bg);
+  border: 2px solid var(--line);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.tab-enter {
+  animation: tab-in 0.22s steps(5) both;
+}
+
+@keyframes tab-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .weeks {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  main {
+    padding: 8px 8px 24px;
+  }
+  .os-window {
+    box-shadow: 4px 4px 0 var(--ink-shadow);
+  }
+  .os-titlebar {
+    padding: 6px 10px;
+  }
+  .os-win-btn {
+    width: 34px;
+    height: 34px;
+    min-height: 34px;
+    font-size: 14px;
+  }
+  .os-body {
+    padding: 12px 10px 18px;
+  }
+  .ticker-bar {
+    padding: 8px 10px;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .ticker-left {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .ticker-eq {
+    display: none;
+  }
+  .header-fields label {
+    width: 100%;
+  }
+  #panel {
+    padding: 12px 10px;
+  }
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px 14px;
+  }
+  .hero-art {
+    width: 112px;
+    flex-basis: auto;
+    align-self: flex-end;
+    margin-top: -12px;
+  }
+  .grid, .grid.three {
+    grid-template-columns: 1fr;
+  }
+  .weeks {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    border-bottom: 0;
+    margin-bottom: 6px;
+  }
+  nav button {
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 4px;
+    font-size: 12px;
+    margin-bottom: 0;
+    border-bottom-color: var(--line);
+  }
+  nav button[aria-selected="true"] {
+    border-bottom-color: var(--line);
+  }
+  #panel {
+    border-top: 2px solid var(--line);
+  }
+  /* Goal accordion: show full wrapped title on mobile without 4-char truncation */
+  .acc-head {
+    align-items: flex-start;
+    padding: 12px;
+    gap: 8px;
+  }
+  .acc-head-left {
+    flex-wrap: wrap;
+    row-gap: 6px;
+    column-gap: 8px;
+  }
+  .acc-title {
+    order: 3;
+    flex-basis: 100%;
+    white-space: normal;
+    overflow: visible;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .acc-head-right {
+    padding-top: 1px;
+    gap: 6px;
+  }
+  .acc-inner {
+    padding: 0 12px 14px;
+  }
+  .acc-item.is-open .acc-inner {
+    padding-top: 14px;
+  }
+  /* Touch targets >= 44px on mobile */
+  .actions button {
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+  .tactic {
+    grid-template-columns: auto 1fr;
+  }
+  .tactic > input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+  }
+  .tactic .actions {
+    grid-column: 2;
+  }
+  .modal-body {
+    padding: 14px;
+  }
+  .mobile-hint {
+    display: block;
+  }
+  .cal-weekdays {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    font-size: 11px;
+  }
+  .cal-weekdays > span:first-child {
+    display: none;
+  }
+  .cal-row {
+    grid-template-columns: 1fr;
+  }
+  .cal-week {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed var(--line-soft);
+  }
+  .cal-day:first-child {
+    border-left: 0;
+  }
+  .taskbar-status {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<main>
+  <div id="app"></div>
+</main>
+
+<div id="promptModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="promptModalTitle"></div>
+
+<footer class="taskbar" aria-label="復古狀態列">
+  <div class="taskbar-left">
+    <button type="button" class="start-btn" data-action="openPrompt">
+      <svg class="px-art" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+        <rect x="3" y="3" width="4" height="2" fill="#f497a9"/><rect x="9" y="3" width="4" height="2" fill="#f497a9"/>
+        <rect x="1" y="5" width="14" height="4" fill="#f497a9"/><rect x="3" y="9" width="10" height="2" fill="#f497a9"/>
+        <rect x="5" y="11" width="6" height="2" fill="#f497a9"/><rect x="7" y="13" width="2" height="2" fill="#f497a9"/>
+        <rect x="3" y="5" width="2" height="2" fill="#fdf4e3"/>
+      </svg>
+      AI 提示詞
+    </button>
+    <span id="message" class="taskbar-status" role="status">本機自動儲存已開啟</span>
+  </div>
+  <div id="taskbarClock" class="taskbar-clock">12W-OS</div>
+</footer>
+
+<script>
+'use strict';
+
+const KEY = 'twelveWeekPlan.v2';
+const LEGACY_KEY = 'twelveWeekPlan.v1';
+const AREAS = ['心智', '體態', '靈性', '志業', '人際'];
+const REVERSE_QUESTIONS = ['討厭的行程', '不想要的壓力狀態', '不想住的環境', '再高薪也不想做的工作', '不想要的外觀'];
+const TABS = [
+  { label: '總覽＆目標', icon: 'star' },
+  { label: '本週執行', icon: 'check' },
+  { label: '每週復盤', icon: 'note' },
+  { label: '想法停泊區', icon: 'cloud' },
+  { label: '第 13 週結算', icon: 'trophy' },
+  { label: '12 週日曆', icon: 'cal' }
+];
+const STAMPS = { flower: '完成小花', star: '星光達標', leaf: '低能量葉子', '': '尚未打卡' };
+
+const uid = () => Math.random().toString(36).slice(2, 10);
+const clone = x => JSON.parse(JSON.stringify(x));
+
+function esc(x) {
+  return String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function localDate() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function civil(s) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+  if (!m) return null;
+  const y = +m[1], mo = +m[2], d = +m[3];
+  const v = Date.UTC(y, mo - 1, d);
+  const t = new Date(v);
+  return t.getUTCFullYear() === y && t.getUTCMonth() === mo - 1 && t.getUTCDate() === d ? Math.floor(v / 86400000) : null;
+}
+
+function dayKey(n) {
+  const d = new Date(n * 86400000);
+  return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+}
+
+function shortDate(n) {
+  const d = new Date(n * 86400000);
+  return `${d.getUTCMonth() + 1}/${d.getUTCDate()}`;
+}
+
+function blank() {
+  return {
+    version: 2,
+    sample: false,
+    theme: 'dark',
+    lowCounts: true,
+    heroCollapsed: false,
+    name: '',
+    start: '',
+    week: 1,
+    tab: 0,
+    vision: Object.fromEntries(AREAS.map(x => [x, ''])),
+    reverse: Object.fromEntries(REVERSE_QUESTIONS.map(x => [x, ''])),
+    milestone: '',
+    goals: [],
+    putAside: [],
+    tactics: [],
+    reviews: {},
+    blocks: { 策略塊: '', 緩衝塊: '', 抽離塊: '' },
+    ideas: [],
+    finalReflection: '',
+    celebration: '',
+    checkins: {},
+    archives: []
+  };
+}
+
+function sample() {
+  const s = blank();
+  const today = civil(localDate());
+  const sampleStart = dayKey(today - 21);
+  Object.assign(s, {
+    sample: true,
+    name: '【範例輪次】第 1 季 12 週衝刺',
+    start: sampleStart,
+    week: 4,
+    vision: {
+      心智: '保持好奇與輸出習慣，每週都有不被打斷的深度思考時間。',
+      體態: '維持穩定體力與睡眠品質，能自在旅行與運動。',
+      靈性: '過與內在價值一致的生活，不被焦慮推著走。',
+      志業: '打造具有代表性的作品與穩定工作節奏。',
+      人際: '與在意的人保留高品質相處時光。'
+    },
+    reverse: {
+      討厭的行程: '每天被臨時插單與無效會議填滿。',
+      不想要的壓力狀態: '總在截止日前熬夜趕工。',
+      不想住的環境: '雜亂、缺乏陽光與安靜角落的空間。',
+      再高薪也不想做的工作: '與自身價值衝突、沒有成長空間的工作。',
+      不想要的外觀: '長期久坐、疲憊無神的狀態。'
+    },
+    milestone: '完成代表性作品集、養成穩定運動節奏，並建立可持續的每週複盤習慣。',
+    putAside: ['本輪先不開啟新的副業實驗', '減少無目的的深夜滑手機時間'],
+    blocks: {
+      策略塊: '週二、週四 09:00–10:30',
+      緩衝塊: '平日 16:30–17:00',
+      抽離塊: '週日下午散步與離線閱讀'
+    },
+    ideas: [
+      { id: uid(), title: '整理 12 週復盤心得文章', category: '志業', why: '幫助自己複盤也能分享給同好', date: localDate(), status: '待第 13 週評估' },
+      { id: uid(), title: '規劃 3 天 2 夜山林小旅行', category: '生活', why: '第 13 週休息與充電好選擇', date: localDate(), status: '待第 13 週評估' }
+    ]
+  });
+  s.goals = [
+    { id: 'g1', title: '完成個人核心專案上線', category: '志業', lag: '12 週內公開發布 3 個完整里程碑', progress: 45, lead: '每週完成 2 次 90 分鐘策略塊\n每週產出 1 份可展示的階段成果\n每週五整理下週待辦清單' },
+    { id: 'g2', title: '建立穩定體能與運動節奏', category: '體態', lag: '12 週累計完成 30 次運動', progress: 35, lead: '每週運動 3 次（每次 30 分鐘）\n平日 23:30 前放下手機準備就寢' },
+    { id: 'g3', title: '養成深度閱讀與筆記習慣', category: '心智', lag: '讀完 3 本主題書籍並寫下重點摘要', progress: 30, lead: '每週閱讀 4 次，每次至少 20 分鐘\n每週整理 1 則可複用的知識卡片' }
+  ];
+  const names = ['推進專案核心模組', '整理階段成果紀錄', '進行 30 分鐘肌力訓練', '安排戶外快走伸展', '深度閱讀並劃重點', '整理本週知識卡片', '週五規劃下週策略塊'];
+  const lows = ['只開啟檔案寫下 3 個步驟', '用 3 句話記下本週進度', '做 1 組 10 分鐘伸展', '到樓下散步 10 分鐘', '讀 2 頁並記下一句有感的話', '寫下 3 行閱讀心得', '列出下週最重要的一件事'];
+  [7, 6, 5, 5].forEach((count, i) => {
+    const done = [6, 4, 5, 4][i];
+    for (let j = 0; j < count; j++) {
+      s.tactics.push({
+        id: uid(),
+        week: i + 1,
+        goal: s.goals[j % 3].id,
+        title: names[j],
+        times: '1 次',
+        deadline: i + 1,
+        low: lows[j],
+        full: j < done,
+        lowDone: false
+      });
+    }
+  });
+  s.reviews = {
+    1: { result: '達標', good: '上午策略塊專注度很高。', reason: '週日行程排太滿。', change: '週五先預留週末休息時間。' },
+    2: { result: '未達標', good: '閱讀習慣有維持住。', reason: '臨時雜事壓縮運動時段。', change: '運動改在固定午休後。' },
+    3: { result: '達標', good: '三個時間塊運作順暢。', reason: '', change: '維持現有節奏。' },
+    4: { result: '未達標', good: '完成階段初稿。', reason: '單項任務拆得太大。', change: '把大戰術拆成 30 分鐘子步驟。' }
+  };
+  s.checkins = {
+    [dayKey(today - 21)]: { stamp: 'flower', note: '開啟 12 週點陣計畫！' },
+    [dayKey(today - 18)]: { stamp: 'leaf', note: '能量偏低，用低能量版也穩穩推進。' },
+    [dayKey(today - 14)]: { stamp: 'star', note: '本週達標 85% 以上，給自己一顆星。' }
+  };
+  return s;
+}
+
+function sanitizeState(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const base = blank();
+  const s = Object.assign(base, {
+    sample: Boolean(raw.sample),
+    theme: raw.theme === 'light' ? 'light' : 'dark',
+    lowCounts: typeof raw.lowCounts === 'boolean' ? raw.lowCounts : true,
+    heroCollapsed: Boolean(raw.heroCollapsed),
+    name: typeof raw.name === 'string' ? raw.name : '',
+    start: typeof raw.start === 'string' ? raw.start : '',
+    week: Number.isInteger(raw.week) && raw.week >= 1 && raw.week <= 12 ? raw.week : 1,
+    tab: Number.isInteger(raw.tab) && raw.tab >= 0 && raw.tab < 6 ? raw.tab : 0,
+    milestone: typeof raw.milestone === 'string' ? raw.milestone : '',
+    finalReflection: typeof raw.finalReflection === 'string' ? raw.finalReflection : '',
+    celebration: typeof raw.celebration === 'string' ? raw.celebration : ''
+  });
+  if (raw.vision && typeof raw.vision === 'object') {
+    AREAS.forEach(k => { if (typeof raw.vision[k] === 'string') s.vision[k] = raw.vision[k]; });
+  }
+  if (raw.reverse && typeof raw.reverse === 'object') {
+    REVERSE_QUESTIONS.forEach(k => { if (typeof raw.reverse[k] === 'string') s.reverse[k] = raw.reverse[k]; });
+  }
+  if (Array.isArray(raw.goals)) {
+    s.goals = raw.goals.slice(0, 5).map(g => ({
+      id: typeof g?.id === 'string' && g.id ? g.id : uid(),
+      title: typeof g?.title === 'string' ? g.title : '',
+      category: typeof g?.category === 'string' ? g.category : '',
+      lag: typeof g?.lag === 'string' ? g.lag : '',
+      lead: typeof g?.lead === 'string' ? g.lead : '',
+      progress: Number.isFinite(Number(g?.progress)) ? Math.max(0, Math.min(100, Number(g.progress))) : 0
+    }));
+  }
+  if (Array.isArray(raw.putAside)) {
+    s.putAside = raw.putAside.filter(v => typeof v === 'string');
+  }
+  if (Array.isArray(raw.tactics)) {
+    s.tactics = raw.tactics.map(t => ({
+      id: typeof t?.id === 'string' && t.id ? t.id : uid(),
+      week: Number.isInteger(t?.week) && t.week >= 1 && t.week <= 12 ? t.week : 1,
+      goal: typeof t?.goal === 'string' ? t.goal : '',
+      title: typeof t?.title === 'string' ? t.title : '',
+      times: typeof t?.times === 'string' ? t.times : '1 次',
+      deadline: Number.isInteger(t?.deadline) && t.deadline >= 1 && t.deadline <= 12 ? t.deadline : 1,
+      low: typeof t?.low === 'string' ? t.low : '',
+      full: Boolean(t?.full),
+      lowDone: Boolean(t?.lowDone)
+    }));
+  }
+  if (raw.reviews && typeof raw.reviews === 'object') s.reviews = raw.reviews;
+  if (raw.blocks && typeof raw.blocks === 'object') {
+    ['策略塊', '緩衝塊', '抽離塊'].forEach(k => { if (typeof raw.blocks[k] === 'string') s.blocks[k] = raw.blocks[k]; });
+  }
+  if (Array.isArray(raw.ideas)) s.ideas = raw.ideas;
+  if (raw.checkins && typeof raw.checkins === 'object') s.checkins = raw.checkins;
+  if (Array.isArray(raw.archives)) s.archives = raw.archives;
+  return s;
+}
+
+let state;
+try {
+  const saved = localStorage.getItem(KEY) || localStorage.getItem(LEGACY_KEY);
+  state = saved ? sanitizeState(JSON.parse(saved)) || sample() : sample();
+} catch {
+  state = sample();
+}
+
+let editor = null;
+let selectedDate = null;
+const openGoals = new Set();
+const promptState = { open: false, mode: 'interview', focus: '', role: '', hours: '每週 5–8 小時' };
+
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state));
+  } catch {
+    msg('瀏覽器儲存空間不足，請清理空間後再試。');
+  }
+}
+
+function msg(t) {
+  const el = document.getElementById('message');
+  if (el) el.textContent = t || '本機自動儲存已開啟';
+}
+
+/* ---------- Domain Helpers ---------- */
+function score(w) {
+  const list = state.tactics.filter(x => x.week === w);
+  if (!list.length) return null;
+  const ok = list.filter(x => x.full || (state.lowCounts && x.lowDone)).length;
+  return (ok / list.length) * 100;
+}
+
+function pct(n) {
+  return n === null ? '未回報' : Math.round(n) + '%';
+}
+
+function avg() {
+  const vals = Array.from({ length: 12 }, (_, i) => score(i + 1)).filter(x => x !== null);
+  return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
+}
+
+function dateInfo() {
+  const start = civil(state.start);
+  const today = civil(localDate());
+  if (start === null) return { start: null, week: 0, weekLabel: '尚未設定起始日' };
+  const day = today - start + 1;
+  const week = Math.ceil(day / 7);
+  return {
+    start,
+    today,
+    day,
+    week,
+    weekLabel: day < 1 ? '準備開跑中' : day <= 91 ? `目前第 ${week} 週` : '本輪已結束'
+  };
+}
+
+function setPath(path, value) {
+  const parts = path.split('.');
+  let obj = state;
+  while (parts.length > 1) obj = obj[parts.shift()];
+  obj[parts[0]] = value;
+}
+
+/* ---------- Pixel Art SVG Library (crispEdges) ---------- */
+function tabIcon(name) {
+  const map = {
+    star: '<rect x="7" y="1" width="2" height="14" fill="var(--icon-gold)"/><rect x="1" y="7" width="14" height="2" fill="var(--icon-gold)"/><rect x="5" y="5" width="6" height="6" fill="var(--accent)"/>',
+    check: '<rect x="2" y="2" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="8" width="2" height="2" fill="var(--accent)"/><rect x="7" y="10" width="2" height="2" fill="var(--accent)"/><rect x="9" y="8" width="2" height="2" fill="var(--accent)"/><rect x="11" y="6" width="2" height="2" fill="var(--accent)"/>',
+    note: '<rect x="3" y="2" width="10" height="12" fill="#fdf4e3" stroke="#221b40" stroke-width="1"/><rect x="5" y="5" width="6" height="2" fill="var(--acc-blue)"/><rect x="5" y="9" width="5" height="2" fill="var(--accent)"/>',
+    cloud: '<rect x="4" y="6" width="8" height="5" fill="var(--accent)"/><rect x="2" y="8" width="12" height="4" fill="var(--ink)" opacity=".85"/><rect x="6" y="4" width="5" height="3" fill="var(--icon-gold)"/>',
+    trophy: '<rect x="4" y="2" width="8" height="6" fill="var(--icon-gold)"/><rect x="2" y="3" width="2" height="3" fill="var(--peach)"/><rect x="12" y="3" width="2" height="3" fill="var(--peach)"/><rect x="7" y="8" width="2" height="3" fill="var(--icon-gold)"/><rect x="4" y="11" width="8" height="3" fill="var(--accent)"/>',
+    cal: '<rect x="2" y="3" width="12" height="11" fill="#fdf4e3" stroke="#221b40" stroke-width="1"/><rect x="2" y="3" width="12" height="3" fill="var(--accent)"/><rect x="4" y="8" width="2" height="2" fill="#6b5999"/><rect x="8" y="8" width="2" height="2" fill="#6b5999"/><rect x="4" y="11" width="2" height="2" fill="var(--acc-blue)"/>'
+  };
+  return `<svg class="px-art" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">${map[name] || ''}</svg>`;
+}
+
+const HERO_MOON_SVG = `
+<svg class="hero-art px-art" viewBox="0 0 64 56" aria-hidden="true">
+  <!-- Twinkling pixel stars -->
+  <rect x="6" y="8" width="2" height="6" fill="#ffd479"/><rect x="4" y="10" width="6" height="2" fill="#ffd479"/>
+  <rect x="54" y="6" width="2" height="6" fill="#8ec5fc"/><rect x="52" y="8" width="6" height="2" fill="#8ec5fc"/>
+  <rect x="14" y="22" width="2" height="2" fill="#fdf4e3"/>
+  <rect x="56" y="24" width="2" height="2" fill="#ffd479"/>
+  <rect x="48" y="16" width="2" height="2" fill="#f497a9"/>
+  <!-- Glowing crescent moon (Images 3 & 4) -->
+  <rect x="24" y="6" width="12" height="2" fill="#ffd479"/>
+  <rect x="20" y="8" width="18" height="2" fill="#ffd479"/>
+  <rect x="18" y="10" width="12" height="2" fill="#fdf4e3"/><rect x="30" y="10" width="10" height="2" fill="#44346b"/>
+  <rect x="16" y="12" width="10" height="2" fill="#fdf4e3"/><rect x="26" y="12" width="16" height="2" fill="#3a2c60"/>
+  <rect x="16" y="14" width="8" height="2" fill="#fdf4e3"/><rect x="24" y="14" width="18" height="2" fill="#332757"/>
+  <rect x="16" y="16" width="8" height="4" fill="#fff6de"/><rect x="24" y="16" width="18" height="4" fill="#332757"/>
+  <rect x="16" y="20" width="10" height="2" fill="#ffd479"/><rect x="26" y="20" width="16" height="2" fill="#463570"/>
+  <rect x="18" y="22" width="12" height="2" fill="#f5ab78"/><rect x="30" y="22" width="10" height="2" fill="#5b4384"/>
+  <rect x="20" y="24" width="18" height="2" fill="#f5ab78"/>
+  <rect x="24" y="26" width="12" height="2" fill="#f497a9"/>
+  <!-- Small star inside dark moon -->
+  <rect x="34" y="14" width="2" height="2" fill="#ffd479"/>
+  <rect x="30" y="18" width="2" height="2" fill="#8ec5fc"/>
+  <!-- Sunset pixel cloud layer 1 (violet) -->
+  <rect x="8" y="34" width="48" height="12" fill="#4a356e"/>
+  <rect x="14" y="30" width="14" height="6" fill="#6b4a8c"/>
+  <rect x="34" y="28" width="16" height="8" fill="#6b4a8c"/>
+  <!-- Sunset pixel cloud layer 2 (rose & peach highlight) -->
+  <rect x="4" y="38" width="24" height="10" fill="#d97592"/>
+  <rect x="8" y="34" width="16" height="4" fill="#f497a9"/>
+  <rect x="10" y="32" width="10" height="2" fill="#ffd479"/>
+  <rect x="24" y="36" width="34" height="12" fill="#e8879e"/>
+  <rect x="28" y="32" width="20" height="4" fill="#f5ab78"/>
+  <rect x="32" y="30" width="12" height="2" fill="#fdf4e3"/>
+  <!-- Dither base shadow -->
+  <rect x="2" y="46" width="60" height="6" fill="#231d42"/>
+  <rect x="6" y="46" width="4" height="2" fill="#9a5c8d"/>
+  <rect x="14" y="46" width="4" height="2" fill="#9a5c8d"/>
+  <rect x="22" y="46" width="4" height="2" fill="#9a5c8d"/>
+  <rect x="34" y="46" width="4" height="2" fill="#9a5c8d"/>
+  <rect x="46" y="46" width="4" height="2" fill="#9a5c8d"/>
+  <rect x="54" y="46" width="4" height="2" fill="#9a5c8d"/>
+</svg>`;
+
+function stampSvg(type) {
+  if (!type) return '';
+  if (type === 'flower') {
+    return `<svg class="px-art" viewBox="0 0 16 16" aria-hidden="true">
+      <rect x="6" y="2" width="4" height="4" fill="#f497a9"/>
+      <rect x="2" y="6" width="4" height="4" fill="#f497a9"/>
+      <rect x="10" y="6" width="4" height="4" fill="#f497a9"/>
+      <rect x="6" y="10" width="4" height="4" fill="#f497a9"/>
+      <rect x="6" y="6" width="4" height="4" fill="#ffd479"/>
+    </svg>`;
+  }
+  if (type === 'star') {
+    return `<svg class="px-art" viewBox="0 0 16 16" aria-hidden="true">
+      <rect x="7" y="1" width="2" height="14" fill="#ffd479"/>
+      <rect x="1" y="7" width="14" height="2" fill="#ffd479"/>
+      <rect x="5" y="5" width="6" height="6" fill="#ffd479"/>
+      <rect x="7" y="7" width="2" height="2" fill="#fdf4e3"/>
+    </svg>`;
+  }
+  return `<svg class="px-art" viewBox="0 0 16 16" aria-hidden="true">
+    <rect x="6" y="3" width="7" height="3" fill="#8ec5fc"/>
+    <rect x="4" y="6" width="7" height="4" fill="#8ec5fc"/>
+    <rect x="3" y="10" width="5" height="3" fill="#70a7e8"/>
+    <rect x="2" y="12" width="2" height="2" fill="#fdf4e3"/>
+  </svg>`;
+}
+
+const CHEVRON_SVG = `<svg class="px-art" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+  <rect x="3" y="5" width="2" height="2" fill="currentColor"/>
+  <rect x="5" y="7" width="2" height="2" fill="currentColor"/>
+  <rect x="7" y="9" width="2" height="2" fill="currentColor"/>
+  <rect x="9" y="7" width="2" height="2" fill="currentColor"/>
+  <rect x="11" y="5" width="2" height="2" fill="currentColor"/>
+</svg>`;
+
+/* ---------- Reusable Form Helpers ---------- */
+function field(label, path, value, type = 'text', placeholder = '') {
+  return `<label>${esc(label)}<input type="${type}" data-path="${esc(path)}" value="${esc(value)}" placeholder="${esc(placeholder)}"></label>`;
+}
+
+function area(label, path, value, placeholder = '') {
+  return `<label>${esc(label)}<textarea data-path="${esc(path)}" placeholder="${esc(placeholder)}">${esc(value)}</textarea></label>`;
+}
+
+function progressBar(v, isExecution = false) {
+  const width = v === null ? 0 : Math.max(0, Math.min(100, v));
+  return `<div class="progress" aria-label="${isExecution ? '執行分數' : '目標達成度'} ${pct(v)}${isExecution ? '，基準 85%' : ''}">
+    <span style="width:${width}%"></span>${isExecution ? '<i></i>' : ''}
+  </div>`;
+}
+
+function weeksBar() {
+  return `<div class="weeks" aria-label="選擇週次">${
+    Array.from({ length: 12 }, (_, i) => {
+      const w = i + 1;
+      const active = state.week === w;
+      return `<button type="button" class="${active ? 'active' : ''}" data-action="week" data-value="${w}" ${active ? 'aria-current="true"' : ''}>
+        第 ${w} 週<small>${pct(score(w))}</small>
+      </button>`;
+    }).join('')
+  }</div>`;
+}
+
+/* ---------- Hero Section ---------- */
+function heroSection() {
+  if (state.heroCollapsed) return '';
+  const a = dateInfo();
+  let title, detail = '', weekText = '', encourage = '慢慢來，每天推進一格像素就很棒。', progress = 0;
+
+  if (a.start === null) {
+    title = '先設定起始日，啟動你的 12 週任務';
+    detail = '填寫上方起始日後，這裡會顯示倒數天數與本週進度。';
+  } else if (a.day < 1) {
+    title = `距離本輪開跑<span class="hero-count">還有 ${1 - a.day} 天</span>`;
+    detail = '趁開跑前先訂好 2–3 個聚焦目標與第一週戰術。';
+  } else if (a.day <= 84) {
+    progress = (a.day / 84) * 100;
+    title = `本輪 12 週進度<span class="hero-count">・剩餘 ${84 - a.day} 天</span>`;
+    detail = `第 ${a.day} 天 / 共 84 天（12 週）`;
+    const end = a.start + a.week * 7 - 1;
+    weekText = `距離第 ${a.week} 週結算剩 ${end - a.today} 天（${shortDate(end - 6)}～${shortDate(end)}）`;
+    const sc = score(a.week);
+    encourage = sc === null
+      ? '先新增 3–5 項本週戰術，寫下這週的起點。'
+      : `本週目前執行率 ${pct(sc)}，${sc >= 85 ? '已達 85% 基準，穩穩保持！' : '一步一步來，低能量版也算前進。'}`;
+  } else if (a.day <= 91) {
+    progress = 100;
+    title = '<span class="hero-count">第 13 週</span>・休息與慶祝結算週';
+    detail = '不拿第 13 週補欠債；回顧有效戰術、好好充電。';
+    weekText = `休息週區間：${shortDate(a.start + 84)}～${shortDate(a.start + 90)}`;
+  } else {
+    progress = 100;
+    title = '這一輪 12 週已圓滿結束';
+    detail = '前往「第 13 週結算」封存本輪，帶著收穫展開下一輪。';
+  }
+
+  return `<section class="hero">
+    <div class="hero-copy">
+      <span class="hero-kicker">QUEST STATUS // 12W-OS</span>
+      <h2>${title}</h2>
+      <p>${detail}</p>
+      ${a.start !== null && a.day >= 1 ? `<div class="hero-progress" role="progressbar" aria-label="12 週時間進度" aria-valuemin="0" aria-valuemax="84" aria-valuenow="${Math.min(84, a.day)}"><span style="width:${progress}%"></span></div>` : ''}
+      ${weekText ? `<p>${weekText}</p>` : ''}
+      <p class="hero-note">✦ ${encourage}</p>
+    </div>
+    ${HERO_MOON_SVG}
+  </section>`;
+}
+
+/* ---------- Tab 0: Overview & Goals Accordion (#052) ---------- */
+function renderGoalAccordion() {
+  if (!state.goals.length) {
+    return `<div class="empty-box">
+      <p>目前還沒有設定 12 週目標。你可以直接手動自訂，或複製提示詞交給你的 AI Agent 陪你一起釐清！</p>
+      <div class="actions">
+        <button type="button" class="primary" data-action="addGoal">＋ 手動新增第一個目標</button>
+        <button type="button" class="ai-btn" data-action="openPrompt" data-mode="interview">✦ 用 AI Agent 提示詞幫我規劃</button>
+      </div>
+    </div>`;
+  }
+
+  return `<div class="acc-list" role="region" aria-label="12 週目標手風琴列表">
+    ${state.goals.map((g, i) => {
+      const isOpen = openGoals.has(g.id);
+      const leads = g.lead.split('\n');
+      return `<article class="acc-item ${isOpen ? 'is-open' : ''}" data-goal-id="${esc(g.id)}">
+        <button type="button" class="acc-head" data-action="toggleGoal" data-id="${esc(g.id)}" aria-expanded="${isOpen}" aria-controls="goal-panel-${esc(g.id)}">
+          <span class="acc-head-left">
+            <span class="acc-num">0${i + 1}</span>
+            <span class="acc-title" data-goal-title="${esc(g.id)}">${esc(g.title) || '未命名自訂目標'}</span>
+            ${g.category ? `<span class="acc-cat" data-goal-cat="${esc(g.id)}">${esc(g.category)}</span>` : `<span class="acc-cat hidden" data-goal-cat="${esc(g.id)}"></span>`}
+          </span>
+          <span class="acc-head-right">
+            <span class="acc-pct" data-goal-pct="${esc(g.id)}">${Math.round(g.progress)}%</span>
+            <span class="acc-chev">${CHEVRON_SVG}</span>
+          </span>
+        </button>
+        <div class="acc-body" id="goal-panel-${esc(g.id)}">
+          <div class="acc-clip">
+            <div class="acc-inner">
+              <div class="grid">
+                ${field('自訂目標名稱', `goals.${i}.title`, g.title, 'text', '例如：完成個人作品集改版')}
+                ${field('所屬面向（自訂）', `goals.${i}.category`, g.category, 'text', '例如：志業 / 體態 / 心智')}
+                ${field('落後指標（結果衡量）', `goals.${i}.lag`, g.lag, 'text', '例如：發布 3 個完整案例')}
+                <label>達成度（0–100%）
+                  <div class="goal-progress-row">
+                    <input type="range" min="0" max="100" value="${Math.round(g.progress)}" data-goal-range="${i}" aria-label="目標 ${i + 1} 達成度滑桿">
+                    <input type="number" min="0" max="100" value="${Math.round(g.progress)}" data-path="goals.${i}.progress" aria-label="目標 ${i + 1} 達成度數值">
+                  </div>
+                </label>
+                <div class="lead-fields">
+                  <label>領先指標（1–3 項可控制行動）</label>
+                  <div class="grid three">
+                    ${[0, 1, 2].map(n => `<label>第 ${n + 1} 項<input data-lead="${i}" data-slot="${n}" value="${esc(leads[n] || '')}" placeholder="每週具體行動"></label>`).join('')}
+                  </div>
+                </div>
+              </div>
+              <div data-goal-bar="${esc(g.id)}">${progressBar(g.progress)}</div>
+              <div class="acc-foot">
+                <small>點擊標題列可收合；修改內容會即時自動儲存。</small>
+                <button type="button" class="danger" data-action="delGoal" data-index="${i}">刪除此目標</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>`;
+    }).join('')}
+  </div>`;
+}
+
+function overviewTab() {
+  const allOpen = state.goals.length > 0 && state.goals.every(g => openGoals.has(g.id));
+  return `
+    <section class="section">
+      <div class="rowhead">
+        <div>
+          <div class="section-title">
+            <h2>12 週自訂目標</h2>
+            <span class="pixel-pill">${state.goals.length} / 5</span>
+          </div>
+          <p class="muted">點擊任意目標列即可展開編輯或收合；建議聚焦 2–3 個核心目標，最多 5 個。</p>
+        </div>
+        <div class="actions">
+          ${state.goals.length ? `<button type="button" data-action="toggleAllGoals">${allOpen ? '全部收合' : '全部展開'}</button>` : ''}
+          <button type="button" class="ai-btn" data-action="openPrompt" data-mode="quick">✦ AI 協助擬定</button>
+          <button type="button" class="primary" data-action="addGoal">＋ 新增目標</button>
+        </div>
+      </div>
+      ${renderGoalAccordion()}
+    </section>
+
+    <section class="section">
+      <div class="intro">
+        <div>
+          <h2>從願景，走到這一週</h2>
+          <p class="muted">先釐清 5–15 年想前往的方向，再落回這 12 週的行動。沒頭緒時，先用「AI 提示詞助手」請自己的 Agent 陪你做訪談。</p>
+          <div class="actions" style="margin-top:12px">
+            <button type="button" class="ai-btn" data-action="openPrompt" data-mode="interview">✦ 取得願景訪談提示詞</button>
+          </div>
+        </div>
+        <div>
+          <h3>5–15 年願景（五面向）</h3>
+          <div class="grid" style="margin-top:10px">
+            ${AREAS.map(x => area(x, 'vision.' + x, state.vision[x], `寫下你的${x}理想畫面`)).join('')}
+          </div>
+          <details class="details">
+            <summary>反向願景 5 題（想不出想要什麼時先寫不想要的）</summary>
+            <p class="muted">排除討厭的生活樣貌，往往更快看清真正重視的選擇。</p>
+            <div class="grid" style="margin-top:10px">
+              ${REVERSE_QUESTIONS.map(x => area(x, 'reverse.' + x, state.reverse[x])).join('')}
+            </div>
+          </details>
+          ${area('3 年中期里程碑', 'milestone', state.milestone, '3 年後希望站在哪裡？')}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="rowhead">
+        <div>
+          <h2>這一輪先放下的事</h2>
+          <p class="muted">主動寫下這 12 週暫時不做的事，為真正重要的目標留出空間。</p>
+        </div>
+        <button type="button" data-action="addAside">＋ 新增放下項目</button>
+      </div>
+      ${editor?.type === 'aside' ? formAside() : ''}
+      ${state.putAside.map((x, i) => `
+        <div class="row rowhead">
+          <span>✦ ${esc(x)}</span>
+          <div class="actions">
+            <button type="button" data-action="editAside" data-index="${i}">編輯</button>
+            <button type="button" class="danger" data-action="delAside" data-index="${i}">刪除</button>
+          </div>
+        </div>
+      `).join('') || '<p class="muted" style="margin-top:12px">目前沒有項目。</p>'}
+    </section>`;
+}
+
+/* ---------- Tab 1: Weekly Execution ---------- */
+function executionTab() {
+  const ts = state.tactics.filter(t => t.week === state.week);
+  const s = score(state.week);
+  return `
+    <div class="intro">
+      <div>
+        <h2>本週執行</h2>
+        <p class="muted">每週 3–7 項明確戰術，完成一項勾選一項，85% 即達標。</p>
+      </div>
+      <div>
+        ${weeksBar()}
+        <p>第 ${state.week} 週執行分數　<span class="score">${pct(s)}</span>　<small>${s === null ? '（尚未建立戰術）' : s >= 85 ? '✦ 已達 85% 基準' : '尚未達 85% 基準'}</small></p>
+        ${progressBar(s, true)}
+        <small>虛線為 85% 基準；計算方式為「完成戰術數 ÷ 計畫戰術數」，不給部分分。</small>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="rowhead">
+        <h2>第 ${state.week} 週戰術清單</h2>
+        <button type="button" class="primary" data-action="addTactic">＋ 新增戰術</button>
+      </div>
+      ${editor?.type === 'tactic' ? formTactic() : ''}
+      ${ts.map(t => `
+        <div class="row tactic">
+          <input type="checkbox" aria-label="${esc(t.title)} 完整版完成" data-check="full" data-id="${t.id}" ${t.full ? 'checked' : ''}>
+          <div>
+            <strong>${esc(t.title)}</strong>
+            <small class="tactic-meta">
+              <span>頻率：${esc(t.times)}</span>
+              <span>目標：${esc(state.goals.find(g => g.id === t.goal)?.title || '未指定目標')}</span>
+              <span>截止第 ${t.deadline} 週</span>
+            </small>
+            <details style="margin-top:6px">
+              <summary>低能量替代版${t.lowDone ? '（已完成）' : ''}</summary>
+              <p class="muted">${esc(t.low) || '尚未填寫低能量替代版'}</p>
+              <label class="inline">
+                <input type="checkbox" data-check="lowDone" data-id="${t.id}" ${t.lowDone ? 'checked' : ''}>
+                低能量版已完成
+              </label>
+            </details>
+          </div>
+          <div class="actions">
+            <button type="button" data-action="editTactic" data-id="${t.id}">編輯</button>
+            <button type="button" class="danger" data-action="delTactic" data-id="${t.id}">刪除</button>
+          </div>
+        </div>
+      `).join('') || '<div class="empty-box"><p>第 ' + state.week + ' 週還沒有戰術，新增一項開始本週行動吧。</p></div>'}
+    </section>
+
+    <section class="section">
+      <h2>時間塊安排（留時間給重要的事）</h2>
+      <div class="grid three" style="margin-top:12px">
+        ${[
+          ['策略塊', '每週 3 小時或 2 次 90 分鐘，專注推進核心目標。'],
+          ['緩衝塊', '每日 30–60 分鐘，集中處理信件與零碎事務。'],
+          ['抽離塊', '每週保留真正休息與充電的離線時段。']
+        ].map(([name, desc]) => `
+          <div class="row" style="margin-top:0">
+            <h3>${name}</h3>
+            <p class="muted" style="font-size:13px">${desc}</p>
+            ${area('自己的時段安排', 'blocks.' + name, state.blocks[name])}
+          </div>
+        `).join('')}
+      </div>
+    </section>`;
+}
+
+/* ---------- Tab 2: Weekly Review ---------- */
+function reviewTab() {
+  const r = state.reviews[state.week] || { result: '', good: '', reason: '', change: '' };
+  const s = score(state.week);
+  const diagnosis = s === null || !r.result
+    ? '請先建立本週戰術並選擇「成果自評」，系統會自動顯示四象限診斷。'
+    : s >= 85
+      ? (r.result === '達標' ? '【高執行 × 高成果】方向與節奏都在軌道上，延續目前做法。' : '【高執行 × 低成果】執行力很好但產出不如預期，建議調整戰術策略。')
+      : (r.result === '達標' ? '【低執行 × 高成果】少數關鍵戰術已帶來成果，可精簡非必要項目。' : '【低執行 × 低成果】戰術太大或時間被擠壓，建議縮減任務並守護策略塊。');
+
+  return `
+    <div class="intro">
+      <div>
+        <h2>每週評分與復盤</h2>
+        <p class="muted">客觀對照「執行率」與「成果」，下一週只專心調整一件事。</p>
+        <div class="actions" style="margin-top:12px">
+          <button type="button" class="ai-btn" data-action="openPrompt" data-mode="review">✦ 用 AI 協助本週復盤</button>
+        </div>
+      </div>
+      <div>
+        ${weeksBar()}
+        <div class="row">
+          <p>第 ${state.week} 週執行分數　<span class="score">${pct(s)}</span></p>
+          <label style="max-width:260px;margin-top:10px">成果自評
+            <select data-review="result">
+              <option value="">未回報</option>
+              <option value="達標" ${r.result === '達標' ? 'selected' : ''}>成果達標</option>
+              <option value="未達標" ${r.result === '未達標' ? 'selected' : ''}>成果未達標</option>
+            </select>
+          </label>
+          <div class="details" style="margin-bottom:0">
+            <strong>四象限診斷</strong>
+            <p style="margin-bottom:0">${diagnosis}</p>
+          </div>
+        </div>
+        <div class="grid" style="margin-top:14px">
+          ${[
+            ['做得好的事', 'good'],
+            ['沒做到的原因', 'reason'],
+            ['下週只改哪一件事', 'change']
+          ].map(([label, key]) => `<label>${label}<textarea data-review="${key}">${esc(r[key])}</textarea></label>`).join('')}
+        </div>
+      </div>
+    </div>`;
+}
+
+/* ---------- Tab 3: Idea Parking Lot ---------- */
+function parkingTab() {
+  return `
+    <div class="rowhead">
+      <div>
+        <h2>分心想法停泊區</h2>
+        <p class="muted">把突然冒出的好點子先停泊在這裡，留待第 13 週評估，不打斷本輪專注。</p>
+      </div>
+      <button type="button" class="primary" data-action="addIdea">＋ 記錄新點子</button>
+    </div>
+    ${formIdea()}
+    ${state.ideas.map((x, i) => `
+      <div class="row">
+        <div class="rowhead">
+          <h3>${esc(x.title)}</h3>
+          <div class="actions">
+            <button type="button" data-action="editIdea" data-index="${i}">編輯</button>
+            <button type="button" class="danger" data-action="delIdea" data-index="${i}">刪除</button>
+          </div>
+        </div>
+        <p>${esc(x.why)}</p>
+        <small>${esc(x.category || '未分類')}・${esc(x.date)}</small>
+        <label style="max-width:240px;margin-top:8px">評估狀態
+          <select data-path="ideas.${i}.status">
+            ${['待第 13 週評估', '納入下一輪', '放棄'].map(v => `<option ${x.status === v ? 'selected' : ''}>${v}</option>`).join('')}
+          </select>
+        </label>
+      </div>
+    `).join('') || '<div class="empty-box"><p>目前沒有停泊的點子。</p></div>'}`;
+}
+
+/* ---------- Tab 4: Week 13 Settlement ---------- */
+function trendChart() {
+  const vals = Array.from({ length: 12 }, (_, i) => score(i + 1));
+  const x = i => 68 + i * (520 / 11);
+  const y = v => 225 - v * 1.85;
+  const hitCount = vals.filter(v => v !== null && v >= 85).length;
+
+  return `
+    <h3>${avg() === null ? '尚無已回報週次' : `12 週平均執行率 ${pct(avg())}（${hitCount} 週達 85% 基準）`}</h3>
+    <p class="mobile-hint">← 左右滑動圖表可檢視完整 12 週趨勢 →</p>
+    <div class="chart-wrap">
+      <svg class="chart" viewBox="0 0 680 265" role="img" aria-label="12 週執行率趨勢圖，未回報週次不繪製資料點">
+        ${[0, 50, 100].map(v => `
+          <line class="axis" x1="52" y1="${y(v)}" x2="604" y2="${y(v)}"/>
+          <text x="44" y="${y(v) + 4}" text-anchor="end">${v}%</text>
+        `).join('')}
+        <line class="baseline" x1="52" y1="${y(85)}" x2="604" y2="${y(85)}"/>
+        <text x="612" y="${y(85) + 4}">85%</text>
+        ${vals.map((v, i) => `
+          ${i > 0 && v !== null && vals[i - 1] !== null ? `<line class="segment" x1="${x(i - 1)}" y1="${y(vals[i - 1])}" x2="${x(i)}" y2="${y(v)}"/>` : ''}
+          ${v !== null ? `
+            <rect class="point" x="${x(i) - 5}" y="${y(v) - 5}" width="10" height="10"/>
+            <text x="${x(i)}" y="${Math.max(22, y(v) - 12)}" text-anchor="middle">${pct(v)}</text>
+          ` : ''}
+          <text x="${x(i)}" y="250" text-anchor="middle">W${i + 1}</text>
+        `).join('')}
+      </svg>
+    </div>`;
+}
+
+function finishTab() {
+  const hitWeeks = Array.from({ length: 12 }, (_, i) => score(i + 1)).filter(x => x !== null && x >= 85).length;
+  return `
+    <div class="intro">
+      <div>
+        <h2>第 13 週結算</h2>
+        <p class="muted">回顧、慶祝與休息。第 13 週用來整理收穫與充電，不拿來補過去 12 週的欠債。</p>
+      </div>
+      <div>
+        ${trendChart()}
+        <small class="muted">未回報週次不計入平均，亦不連線。</small>
+        <div class="grid" style="margin-top:14px">
+          <div class="row" style="margin-top:0"><small>12 週平均執行率</small><br><span class="score">${pct(avg())}</span></div>
+          <div class="row" style="margin-top:0"><small>達標週數（≥ 85%）</small><br><span class="score">${hitWeeks} 週</span></div>
+        </div>
+        <h3 style="margin-top:18px">各目標落後指標達成度</h3>
+        ${state.goals.map(g => `
+          <div class="row">
+            <strong>${esc(g.title) || '未命名目標'}</strong>：${esc(g.lag) || '尚未填寫落後指標'}　<strong style="color:var(--gold)">${Math.round(g.progress)}%</strong>
+            ${progressBar(g.progress)}
+          </div>
+        `).join('') || '<p class="muted">尚無目標。</p>'}
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="grid">
+        ${area('第 13 週反思：哪些戰術最有效？', 'finalReflection', state.finalReflection)}
+        ${area('慶祝與休息紀錄', 'celebration', state.celebration)}
+      </div>
+      <div class="controls" style="margin-bottom:10px">
+        <button type="button" data-action="parking">重審停泊區點子</button>
+        <button type="button" class="primary" data-action="archive">封存本輪並展開新一輪 12 週</button>
+      </div>
+      <h3 style="margin-top:18px">已封存輪次</h3>
+      ${state.archives.map(a => `
+        <div class="row rowhead">
+          <span>✦ ${esc(a.name || '未命名輪次')}</span>
+          <small>封存日期：${esc(a.date)}</small>
+        </div>
+      `).join('') || '<p class="muted">尚無封存紀錄。</p>'}
+    </section>`;
+}
+
+/* ---------- Tab 5: 12-Week Calendar ---------- */
+function calendarTab() {
+  const a = dateInfo();
+  if (a.start === null) {
+    return '<h2>12 週點陣日曆</h2><div class="empty-box"><p>請先在上方設定「起始日」，即可開啟專屬的 13 週（含休息週）打卡日曆。</p></div>';
+  }
+  const days = ['日', '一', '二', '三', '四', '五', '六'];
+  const startDow = new Date(a.start * 86400000).getUTCDay();
+  const records = state.checkins || {};
+
+  return `
+    <div class="calendar-head">
+      <div>
+        <h2>12 週點陣日曆</h2>
+        <p class="muted">點擊任意日期即可蓋上像素印章，並記下一句給自己的話。</p>
+      </div>
+      <div class="legend">
+        ${['flower', 'star', 'leaf'].map(k => `<span>${stampSvg(k)}${STAMPS[k]}</span>`).join('')}
+      </div>
+    </div>
+
+    <div class="calendar">
+      <div class="cal-weekdays">
+        <span>計畫週</span>
+        ${Array.from({ length: 7 }, (_, i) => `<span>週${days[(startDow + i) % 7]}</span>`).join('')}
+      </div>
+      ${Array.from({ length: 13 }, (_, w) => {
+        const isCurrent = a.week === w + 1 && a.day >= 1 && a.day <= 91;
+        const isRest = w === 12;
+        return `<div class="cal-row ${isCurrent ? 'current' : ''} ${isRest ? 'rest' : ''}">
+          <button type="button" class="cal-week" data-action="calendarWeek" data-value="${w + 1}">
+            <strong>第 ${w + 1} 週${isRest ? '・休息週' : ''}</strong>
+            <small>${isRest ? '慶祝與充電' : pct(score(w + 1))}${isCurrent ? '・本週' : ''}</small>
+          </button>
+          <div class="cal-days">
+            ${Array.from({ length: 7 }, (_, i) => {
+              const n = a.start + w * 7 + i;
+              const k = dayKey(n);
+              const c = records[k] || { stamp: '', note: '' };
+              return `<button type="button" class="cal-day ${n === a.today ? 'today' : ''} ${selectedDate === k ? 'selected' : ''}" data-action="day" data-date="${k}" title="${esc(c.note)}">
+                <span>${shortDate(n)}</span>
+                ${stampSvg(c.stamp)}
+                ${n === a.today ? '<small>今天</small>' : c.note ? '<small>有筆記</small>' : ''}
+              </button>`;
+            }).join('')}
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+
+    ${selectedDate ? `
+      <div class="note-editor">
+        <label>${esc(selectedDate)} 的像素小筆記
+          <input data-note="${esc(selectedDate)}" maxlength="200" value="${esc(records[selectedDate]?.note || '')}" placeholder="今天推進了什麼？或想記住的小亮點...">
+        </label>
+        <div class="stamp-picker" role="group" aria-label="選擇像素印章">
+          ${['flower', 'star', 'leaf'].map(k => `
+            <button type="button" data-action="stamp" data-value="${k}" aria-pressed="${(records[selectedDate]?.stamp || '') === k}">
+              ${stampSvg(k)}${STAMPS[k]}
+            </button>
+          `).join('')}
+          <button type="button" data-action="stamp" data-value="" aria-pressed="${!(records[selectedDate]?.stamp)}">清除印章</button>
+          <button type="button" data-action="closeNote">關閉</button>
+        </div>
+      </div>
+    ` : ''}`;
+}
+
+/* ---------- Inline Forms ---------- */
+function formAside() {
+  const val = editor.index == null ? '' : state.putAside[editor.index];
+  return `<form class="editor" data-form="aside" novalidate>
+    <label>這一輪先放下的事<input name="title" value="${esc(val)}" placeholder="例如：暫停不緊急的新專案"></label>
+    <div class="error" role="alert"></div>
+    <div class="actions">
+      <button class="primary">儲存</button>
+      <button type="button" data-action="cancel">取消</button>
+    </div>
+  </form>`;
+}
+
+function formTactic() {
+  const t = state.tactics.find(x => x.id === editor.id) || {};
+  return `<form class="editor" data-form="tactic" novalidate>
+    <h3>${t.id ? '編輯' : '新增'}第 ${state.week} 週戰術</h3>
+    <div class="grid" style="margin-top:10px">
+      <label>做什麼（具體行動）<input name="title" value="${esc(t.title || '')}" placeholder="例如：完成文章初稿 1000 字"></label>
+      <label>頻率／次數<input name="times" value="${esc(t.times || '1 次')}"></label>
+      <label>所屬目標
+        <select name="goal">
+          <option value="">未指定目標</option>
+          ${state.goals.map(g => `<option value="${esc(g.id)}" ${g.id === t.goal ? 'selected' : ''}>${esc(g.title) || '未命名目標'}</option>`).join('')}
+        </select>
+      </label>
+      <label>截止週（1–12）<input type="number" name="deadline" min="1" max="12" value="${t.deadline || state.week}"></label>
+      <label class="lead-fields">低能量替代版（狀態差時也能打卡的最小版本）<input name="low" value="${esc(t.low || '')}" placeholder="例如：打開檔案寫下 3 個段落小標"></label>
+    </div>
+    <div class="error" role="alert"></div>
+    <div class="actions">
+      <button class="primary">儲存戰術</button>
+      <button type="button" data-action="cancel">取消</button>
+    </div>
+  </form>`;
+}
+
+function formIdea() {
+  const x = editor?.type === 'idea' ? state.ideas[editor.index] || {} : {};
+  return `<form class="editor" data-form="idea" novalidate>
+    <h3>${x.id ? '編輯點子' : '快速停泊新點子'}</h3>
+    <div class="grid" style="margin-top:10px">
+      <label>點子名稱<input name="title" value="${esc(x.title || '')}" placeholder="突然想到想做的事"></label>
+      <label>分類<input name="category" value="${esc(x.category || '')}" placeholder="志業 / 生活 / 學習"></label>
+      <label>為什麼吸引人<input name="why" value="${esc(x.why || '')}"></label>
+      <label>記錄日期<input type="date" name="date" value="${esc(x.date || localDate())}"></label>
+    </div>
+    <div class="error" role="alert"></div>
+    <div class="actions">
+      <button class="primary">儲存點子</button>
+      ${x.id ? '<button type="button" data-action="cancel">取消</button>' : ''}
+    </div>
+  </form>`;
+}
+
+/* ---------- AI Agent Prompt Builder ---------- */
+function buildAiPrompt() {
+  if (promptState.mode === 'interview') {
+    return `你現在是我的「12 週計畫規劃教練」（參考《12 週做完一年工作》方法論）。
+請透過互動訪談陪我從零建立這一輪 12 週計畫，並遵守以下規則：
+1. 每次只問 1–3 個問題，等我回覆後再進入下一階段，不要一次丟出大量問題。
+2. 階段順序：
+   - 階段一（願景）：探索我 5–15 年的「心智、體態、靈性、志業、人際」五面向願景；如果我沒有頭緒，改用「反向願景五題」（討厭的行程、壓力狀態、不想住的環境、再高薪也不想做的工作、不想要的外觀）。
+   - 階段二（聚焦目標）：收斂 3 年中期里程碑，再訂出 2–3 個（最多 5 個）這 12 週的核心目標，並明確列出「這一輪先放下的事」。
+   - 階段三（指標與每週戰術）：為每個目標訂出 1 個「落後指標（結果）」與 1–3 個「領先指標（每週可控行動）」，並規劃第 1–4 週每週 3–7 項戰術，每項都附上「低能量替代版」。
+   - 階段四（時間塊）：建議我的「策略塊、緩衝塊、抽離塊」時段。
+3. 訪談完成後，請整理成對照下方欄位的純文字清單，方便我直接填入「12 週計畫儀表板」：
+   - 輪次名稱 / 建議起始日
+   - 12 週目標（目標名稱｜所屬面向｜落後指標｜領先指標 1–3）
+   - 這一輪先放下的事
+   - 第 1 週戰術（戰術名稱｜頻率｜所屬目標｜截止週｜低能量替代版）
+   - 時間塊建議（策略塊｜緩衝塊｜抽離塊）
+
+請先從階段一的第一組問題開始問我吧！`;
+  }
+
+  if (promptState.mode === 'quick') {
+    const focus = promptState.focus.trim() || '（請在此填入你這季最想完成的 1–3 個方向）';
+    const role = promptState.role.trim() || '（可填目前身分或生活型態，例如上班族／創作者／學生）';
+    const hours = promptState.hours.trim() || '每週 5–8 小時';
+    return `請幫我依據《12 週做完一年工作》的方法論，把我的想法轉成可執行的「12 週計畫草案」，方便我直接填入儀表板。
+
+【我的背景與想法】
+- 這季想聚焦的主題：${focus}
+- 目前狀態／角色：${role}
+- 每週可投入在核心目標的時間：${hours}
+
+【請產出以下欄位（繁體中文、精簡具體，不需輸出 JSON）】
+1. 建議的 2–3 個 12 週目標（每個包含）：
+   - 目標名稱：
+   - 所屬面向（心智／體態／靈性／志業／人際）：
+   - 落後指標（12 週結束可衡量的結果）：
+   - 領先指標 1–3 項（每週可控制行為）：
+2. 這一輪建議先放下的 2–3 件事（避免分心）
+3. 第 1 週戰術清單（3–5 項，每項包含：做什麼｜次數｜對應目標｜低能量替代版）
+4. 時間塊建議（策略塊／緩衝塊／抽離塊）
+
+如果資訊不足，請先問我 2 個關鍵釐清問題再產出。`;
+  }
+
+  // Review prompt pulls current week's real data
+  const w = state.week;
+  const sc = score(w);
+  const ts = state.tactics.filter(t => t.week === w);
+  const r = state.reviews[w] || { result: '', good: '', reason: '', change: '' };
+  const tacticSummary = ts.length
+    ? ts.map(t => `- [${t.full ? '完整完成' : t.lowDone ? '低能量完成' : '未完成'}] ${t.title}（${t.times}）`).join('\n')
+    : '（本週尚未填入戰術）';
+
+  return `請擔任我的 12 週計畫復盤教練，幫我檢視第 ${w} 週的執行狀況並給出「下週只改一件事」的具體建議。
+
+【第 ${w} 週數據】
+- 輪次名稱：${state.name || '未命名'}
+- 執行分數：${pct(sc)}（達標基準 85%）
+- 成果自評：${r.result || '未回報'}
+- 本週戰術清單：
+${tacticSummary}
+- 做得好的事：${r.good || '尚未填寫'}
+- 沒做到的原因：${r.reason || '尚未填寫'}
+
+【請協助我】
+1. 依四象限診斷（高/低執行 × 高/低成果）點出本週核心盲點。
+2. 給我 1 個最值得在「第 ${Math.min(12, w + 1)} 週」嘗試的具體調整（不超過一件事）。
+3. 幫我調整下一週最卡關戰術的「低能量替代版」，讓我下週更容易跨過 85% 門檻。`;
+}
+
+function renderPromptModal() {
+  const host = document.getElementById('promptModal');
+  if (!promptState.open) {
+    host.classList.add('hidden');
+    host.innerHTML = '';
+    return;
+  }
+  host.classList.remove('hidden');
+  host.innerHTML = `
+    <div class="modal-window">
+      <div class="os-titlebar">
+        <div class="os-title-left">
+          <span class="os-dots"><i></i><i></i><i></i></span>
+          <span class="os-title-text" id="promptModalTitle">AI_AGENT_PROMPT.TXT</span>
+        </div>
+        <button type="button" class="os-win-btn" data-action="closePrompt" aria-label="關閉提示詞視窗">×</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-top:0">選擇情境並複製提示詞，貼給你的 AI Agent（ChatGPT / Claude / Gemini 等）討論產出後，再依欄位自訂填入本儀表板。</p>
+        <div class="prompt-tabs" role="group" aria-label="提示詞模式">
+          <button type="button" data-action="promptMode" data-mode="interview" aria-pressed="${promptState.mode === 'interview'}">① 從零開始訪談</button>
+          <button type="button" data-action="promptMode" data-mode="quick" aria-pressed="${promptState.mode === 'quick'}">② 已有想法快速產出</button>
+          <button type="button" data-action="promptMode" data-mode="review" aria-pressed="${promptState.mode === 'review'}">③ 本週復盤診斷（帶入第 ${state.week} 週數據）</button>
+        </div>
+        ${promptState.mode === 'quick' ? `
+          <div class="grid three" style="margin-bottom:12px">
+            <label>這季想聚焦的主題<input data-prompt-field="focus" value="${esc(promptState.focus)}" placeholder="例如：轉職作品集＋減脂"></label>
+            <label>目前角色／狀態<input data-prompt-field="role" value="${esc(promptState.role)}" placeholder="例如：全職上班族"></label>
+            <label>每週可投入時間<input data-prompt-field="hours" value="${esc(promptState.hours)}" placeholder="例如：每週 6 小時"></label>
+          </div>
+        ` : ''}
+        <label>可直接複製的 AI Agent 提示詞
+          <textarea id="promptPreview" class="prompt-preview" readonly>${esc(buildAiPrompt())}</textarea>
+        </label>
+        <div class="modal-foot">
+          <small id="copyHint" class="muted">不需任何 API 金鑰，完全交由你自己慣用的 AI Agent 處理。</small>
+          <div class="actions">
+            <button type="button" data-action="closePrompt">關閉</button>
+            <button type="button" class="primary" data-action="copyPrompt">複製提示詞</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+/* ---------- Main Render ---------- */
+function updateClock() {
+  const el = document.getElementById('taskbarClock');
+  if (!el) return;
+  const info = dateInfo();
+  el.textContent = `${localDate()} · ${info.start === null ? 'READY' : info.day >= 1 && info.day <= 91 ? `W${String(info.week).padStart(2, '0')}` : 'DONE'}`;
+}
+
+function render() {
+  document.body.classList.toggle('light', state.theme === 'light');
+  const s = score(state.week);
+  const info = dateInfo();
+  const app = document.getElementById('app');
+
+  app.innerHTML = `
+    <div class="os-window">
+      <div class="os-titlebar">
+        <div class="os-title-left">
+          <span class="os-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="os-title-text">TWELVE_WEEK_PLANNER.EXE — PIXEL WORKSTATION</span>
+        </div>
+        <div class="os-win-btns">
+          <button type="button" class="os-win-btn" data-action="toggleHero" title="${state.heroCollapsed ? '展開星夜看板' : '收合星夜看板'}" aria-label="${state.heroCollapsed ? '展開星夜看板' : '收合星夜看板'}">${state.heroCollapsed ? '+' : '_'}</button>
+          <button type="button" class="os-win-btn" data-action="theme" title="切換星夜／晨曦配色" aria-label="切換配色">${state.theme === 'dark' ? '☀' : '☾'}</button>
+        </div>
+      </div>
+
+      <div class="os-body">
+        <div class="ticker-bar">
+          <div class="ticker-left">
+            <span class="ticker-badge">NOW RUNNING</span>
+            <span>✦ 12 週聚焦工作站・目標自訂＆AI 提示詞協作・達標基準 85%</span>
+          </div>
+          <span class="ticker-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </div>
+
+        ${state.sample ? `
+          <div class="banner">
+            <span><strong>✦ 目前顯示為示範資料</strong> — 你可以直接點擊下方目標展開體驗，或一鍵清空開始建立自己的 12 週計畫。</span>
+            <div class="banner-actions">
+              <button type="button" class="ai-btn" data-action="openPrompt" data-mode="interview">✦ 取得 AI 規劃提示詞</button>
+              <button type="button" class="primary" data-action="clear">清空範例開始自訂</button>
+            </div>
+          </div>
+        ` : ''}
+
+        <header>
+          <div class="header-top">
+            <div>
+              <h1>12 週計畫儀表板</h1>
+              <p class="muted">把最重要的 2–3 件事，拆成每一週看得見的點陣進度。</p>
+            </div>
+            <div class="week-tag">✦ ${esc(info.weekLabel)}</div>
+          </div>
+
+          <div class="header-fields">
+            ${field('輪次名稱', 'name', state.name, 'text', '例如：2027 Q1 衝刺')}
+            ${field('起始日', 'start', state.start, 'date')}
+          </div>
+
+          <div class="controls">
+            <button type="button" class="ai-btn" data-action="openPrompt" data-mode="interview">✦ AI Agent 提示詞助手</button>
+            <button type="button" data-action="theme">${state.theme === 'dark' ? '☀ 切換晨曦像素' : '☾ 切換星夜暮雲'}</button>
+            <button type="button" class="toggle" data-action="low" aria-pressed="${state.lowCounts}">低能量版計分：${state.lowCounts ? '算達標' : '不算達標'}</button>
+            ${state.sample
+              ? '<button type="button" data-action="clear">清空範例開始自訂</button>'
+              : '<button type="button" data-action="loadSample">載入範例參考</button><button type="button" class="danger" data-action="clear">清空重設</button>'
+            }
+          </div>
+
+          ${heroSection()}
+
+          <div class="kpis">
+            <div class="kpi">
+              <small>第 ${state.week} 週執行分數</small>
+              <strong id="kpiWeekScore">${pct(s)}</strong>
+              <small>${s === null ? '尚無計畫戰術' : s >= 85 ? '已達 85% 基準' : '尚未達 85% 基準'}</small>
+            </div>
+            <div class="kpi">
+              <small>12 週平均執行率</small>
+              <strong id="kpiAvgScore">${pct(avg())}</strong>
+              <small>僅計已回報週次</small>
+            </div>
+            <div class="kpi">
+              <small>進行中自訂目標</small>
+              <strong id="kpiGoalCount">${state.goals.length} / 5</strong>
+              <small>點擊標題可摺疊編輯</small>
+            </div>
+            <div class="kpi">
+              <small>停泊區點子</small>
+              <strong id="kpiIdeaCount">${state.ideas.length}</strong>
+              <small>留待第 13 週評估</small>
+            </div>
+          </div>
+        </header>
+
+        <nav role="tablist" aria-label="儀表板分頁">
+          ${TABS.map((t, i) => `
+            <button type="button" role="tab" id="tab${i}" aria-selected="${state.tab === i}" aria-controls="panel" tabindex="${state.tab === i ? 0 : -1}" data-action="tab" data-value="${i}">
+              ${tabIcon(t.icon)}<span>${t.label}</span>
+            </button>
+          `).join('')}
+        </nav>
+
+        <div id="panel" role="tabpanel" aria-labelledby="tab${state.tab}">
+          ${[overviewTab, executionTab, reviewTab, parkingTab, finishTab, calendarTab][state.tab]()}
+        </div>
+      </div>
+    </div>`;
+
+  updateClock();
+}
+
+/* ---------- Live Sync Helpers (Preserve Accordion Animation & Focus) ---------- */
+function syncGoalHeader(index) {
+  const g = state.goals[index];
+  if (!g) return;
+  const titleEl = document.querySelector(`[data-goal-title="${g.id}"]`);
+  const catEl = document.querySelector(`[data-goal-cat="${g.id}"]`);
+  const pctEl = document.querySelector(`[data-goal-pct="${g.id}"]`);
+  const barWrap = document.querySelector(`[data-goal-bar="${g.id}"]`);
+  if (titleEl) titleEl.textContent = g.title || '未命名自訂目標';
+  if (catEl) {
+    catEl.textContent = g.category;
+    catEl.classList.toggle('hidden', !g.category);
+  }
+  if (pctEl) pctEl.textContent = `${Math.round(g.progress)}%`;
+  if (barWrap) barWrap.innerHTML = progressBar(g.progress);
+}
+
+/* ---------- Event Listeners ---------- */
+document.addEventListener('input', e => {
+  const el = e.target;
+
+  if (el.dataset.promptField) {
+    promptState[el.dataset.promptField] = el.value;
+    const preview = document.getElementById('promptPreview');
+    if (preview) preview.value = buildAiPrompt();
+    return;
+  }
+
+  if (el.dataset.goalRange !== undefined) {
+    const idx = Number(el.dataset.goalRange);
+    const val = Math.max(0, Math.min(100, Number(el.value) || 0));
+    state.goals[idx].progress = val;
+    const numInput = document.querySelector(`input[data-path="goals.${idx}.progress"]`);
+    if (numInput) numInput.value = val;
+    syncGoalHeader(idx);
+    save();
+    return;
+  }
+
+  if (el.dataset.note !== undefined) {
+    state.checkins = state.checkins || {};
+    const c = state.checkins[el.dataset.note] || (state.checkins[el.dataset.note] = { stamp: '', note: '' });
+    c.note = el.value;
+    save();
+    return;
+  }
+
+  if (el.dataset.lead !== undefined) {
+    const g = state.goals[Number(el.dataset.lead)];
+    const parts = g.lead.split('\n');
+    while (parts.length < 3) parts.push('');
+    parts[Number(el.dataset.slot)] = el.value;
+    g.lead = parts.join('\n').replace(/\n+$/, '');
+    save();
+    return;
+  }
+
+  if (el.dataset.path) {
+    const isNum = el.type === 'number';
+    const val = isNum ? Math.max(0, Math.min(100, Number(el.value) || 0)) : el.value;
+    setPath(el.dataset.path, val);
+    save();
+    const goalMatch = /^goals\.(\d+)\.(title|category|progress)$/.exec(el.dataset.path);
+    if (goalMatch) {
+      const idx = Number(goalMatch[1]);
+      if (goalMatch[2] === 'progress') {
+        const range = document.querySelector(`input[data-goal-range="${idx}"]`);
+        if (range) range.value = val;
+      }
+      syncGoalHeader(idx);
+    }
+    return;
+  }
+
+  if (el.dataset.review) {
+    const r = state.reviews[state.week] || (state.reviews[state.week] = { result: '', good: '', reason: '', change: '' });
+    r[el.dataset.review] = el.value;
+    save();
+  }
+});
+
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (el.dataset.check) {
+    const t = state.tactics.find(x => x.id === el.dataset.id);
+    if (t) {
+      t[el.dataset.check] = el.checked;
+      save();
+      render();
+    }
+    return;
+  }
+  if (el.dataset.path === 'start' || el.dataset.review === 'result') {
+    save();
+    render();
+  }
+});
+
+document.addEventListener('submit', e => {
+  const f = e.target;
+  if (!f.dataset.form) return;
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(f));
+  const err = f.querySelector('.error');
+
+  if (!d.title || !d.title.trim()) {
+    err.textContent = '請先輸入標題或內容。';
+    return;
+  }
+  d.title = d.title.trim();
+
+  if (f.dataset.form === 'aside') {
+    if (editor?.index == null) state.putAside.push(d.title);
+    else state.putAside[editor.index] = d.title;
+  } else if (f.dataset.form === 'tactic') {
+    const dl = Number(d.deadline);
+    if (!d.times.trim() || !Number.isInteger(dl) || dl < 1 || dl > 12) {
+      err.textContent = '請填寫次數，截止週須為 1 至 12 的整數。';
+      return;
+    }
+    d.deadline = dl;
+    const t = state.tactics.find(x => x.id === editor?.id);
+    if (t) Object.assign(t, d);
+    else state.tactics.push({ id: uid(), week: state.week, full: false, lowDone: false, ...d });
+  } else if (f.dataset.form === 'idea') {
+    if (!d.date) {
+      err.textContent = '請選擇日期。';
+      return;
+    }
+    const existing = editor?.type === 'idea' ? state.ideas[editor.index] : null;
+    if (existing) Object.assign(existing, d);
+    else state.ideas.push({ id: uid(), status: '待第 13 週評估', ...d });
+  }
+
+  editor = null;
+  save();
+  render();
+  msg('已儲存並自動寫入本機瀏覽器。');
+});
+
+document.addEventListener('click', async e => {
+  if (e.target.id === 'promptModal') {
+    promptState.open = false;
+    renderPromptModal();
+    return;
+  }
+
+  const b = e.target.closest('[data-action]');
+  if (!b) return;
+  const action = b.dataset.action;
+
+  // Smooth Accordion toggle WITHOUT rebuilding DOM (Motion Prompt #052)
+  if (action === 'toggleGoal') {
+    const id = b.dataset.id;
+    const item = b.closest('.acc-item');
+    if (!item) return;
+    const willOpen = !openGoals.has(id);
+    if (willOpen) openGoals.add(id);
+    else openGoals.delete(id);
+    item.classList.toggle('is-open', willOpen);
+    b.setAttribute('aria-expanded', String(willOpen));
+    const toggleAllBtn = document.querySelector('[data-action="toggleAllGoals"]');
+    if (toggleAllBtn) {
+      const allOpen = state.goals.length > 0 && state.goals.every(g => openGoals.has(g.id));
+      toggleAllBtn.textContent = allOpen ? '全部收合' : '全部展開';
+    }
+    return;
+  }
+
+  if (action === 'toggleAllGoals') {
+    const allOpen = state.goals.length > 0 && state.goals.every(g => openGoals.has(g.id));
+    state.goals.forEach(g => {
+      if (allOpen) openGoals.delete(g.id);
+      else openGoals.add(g.id);
+      const item = document.querySelector(`.acc-item[data-goal-id="${g.id}"]`);
+      if (item) {
+        item.classList.toggle('is-open', !allOpen);
+        item.querySelector('.acc-head')?.setAttribute('aria-expanded', String(!allOpen));
+      }
+    });
+    b.textContent = allOpen ? '全部展開' : '全部收合';
+    return;
+  }
+
+  if (action === 'openPrompt') {
+    if (b.dataset.mode) promptState.mode = b.dataset.mode;
+    promptState.open = true;
+    renderPromptModal();
+    return;
+  }
+
+  if (action === 'closePrompt') {
+    promptState.open = false;
+    renderPromptModal();
+    return;
+  }
+
+  if (action === 'promptMode') {
+    promptState.mode = b.dataset.mode;
+    renderPromptModal();
+    return;
+  }
+
+  if (action === 'copyPrompt') {
+    const text = buildAiPrompt();
+    let copied = false;
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      }
+    } catch { /* fallback below */ }
+    if (!copied) {
+      const ta = document.getElementById('promptPreview');
+      if (ta) {
+        ta.select();
+        copied = document.execCommand('copy');
+      }
+    }
+    const hint = document.getElementById('copyHint');
+    if (hint) hint.textContent = copied ? '✦ 已複製提示詞！快貼給你的 AI Agent 開始規劃吧。' : '請手動全選上方文字框複製。';
+    msg(copied ? '已複製 AI Agent 提示詞！' : '請手動複製提示詞。');
+    return;
+  }
+
+  const i = Number(b.dataset.index);
+  const id = b.dataset.id;
+
+  switch (action) {
+    case 'toggleHero':
+      state.heroCollapsed = !state.heroCollapsed;
+      break;
+    case 'theme':
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      break;
+    case 'low':
+      state.lowCounts = !state.lowCounts;
+      break;
+    case 'tab':
+      editor = null;
+      state.tab = Number(b.dataset.value);
+      break;
+    case 'week':
+      editor = null;
+      state.week = Number(b.dataset.value);
+      break;
+    case 'calendarWeek':
+      editor = null;
+      if (Number(b.dataset.value) === 13) state.tab = 4;
+      else {
+        state.week = Number(b.dataset.value);
+        state.tab = 1;
+      }
+      break;
+    case 'day':
+      selectedDate = b.dataset.date;
+      break;
+    case 'closeNote':
+      selectedDate = null;
+      break;
+    case 'stamp':
+      state.checkins = state.checkins || {};
+      (state.checkins[selectedDate] || (state.checkins[selectedDate] = { stamp: '', note: '' })).stamp = b.dataset.value;
+      break;
+    case 'clear':
+      if (!confirm('確定清空目前計畫並開始自訂？資料僅儲存於本機瀏覽器，清空後無法還原。')) return;
+      {
+        const { theme, lowCounts } = state;
+        state = blank();
+        state.theme = theme;
+        state.lowCounts = lowCounts;
+        openGoals.clear();
+        editor = null;
+        selectedDate = null;
+        msg('已清空為空白計畫，可以開始自訂你的 12 週目標！');
+      }
+      break;
+    case 'loadSample':
+      if (!confirm('載入範例計畫會覆蓋目前空白／現有內容，確定要載入範例參考嗎？')) return;
+      {
+        const { theme } = state;
+        state = sample();
+        state.theme = theme;
+        openGoals.clear();
+        msg('已載入範例資料。');
+      }
+      break;
+    case 'addGoal':
+      if (state.goals.length >= 5) {
+        msg('一輪最多聚焦 5 個目標，建議維持 2–3 個效果最佳。');
+        return;
+      }
+      {
+        const newId = uid();
+        state.goals.push({ id: newId, title: '', category: '', lag: '', progress: 0, lead: '' });
+        openGoals.add(newId);
+        save();
+        render();
+        const firstInput = document.querySelector(`.acc-item[data-goal-id="${newId}"] input[data-path$=".title"]`);
+        firstInput?.focus();
+        msg('已新增自訂目標，直接填寫即可自動儲存。');
+        return;
+      }
+    case 'delGoal':
+      if (!confirm('確定刪除此目標？已建立的每週戰術會保留，但不再關聯此目標。')) return;
+      {
+        const removed = state.goals.splice(i, 1)[0];
+        if (removed) {
+          openGoals.delete(removed.id);
+          state.tactics.forEach(t => { if (t.goal === removed.id) t.goal = ''; });
+        }
+        msg('已刪除目標。');
+      }
+      break;
+    case 'addAside':
+      editor = { type: 'aside' };
+      break;
+    case 'editAside':
+      editor = { type: 'aside', index: i };
+      break;
+    case 'delAside':
+      if (!confirm('確定刪除這項放下的事？')) return;
+      state.putAside.splice(i, 1);
+      break;
+    case 'addTactic':
+      editor = { type: 'tactic' };
+      break;
+    case 'editTactic':
+      editor = { type: 'tactic', id };
+      break;
+    case 'delTactic':
+      if (!confirm('確定刪除這項戰術？')) return;
+      state.tactics = state.tactics.filter(t => t.id !== id);
+      break;
+    case 'addIdea':
+      editor = null;
+      break;
+    case 'editIdea':
+      editor = { type: 'idea', index: i };
+      break;
+    case 'delIdea':
+      if (!confirm('確定刪除這個點子？')) return;
+      state.ideas.splice(i, 1);
+      break;
+    case 'cancel':
+      editor = null;
+      break;
+    case 'parking':
+      state.tab = 3;
+      break;
+    case 'archive':
+      if (!confirm('確定封存本輪並展開新一輪 12 週計畫？願景與「納入下一輪」的點子會自動延續。')) return;
+      {
+        const old = clone(state);
+        const archives = state.archives.slice();
+        old.archives = [];
+        archives.push({ name: state.name, date: localDate(), data: old });
+        const next = blank();
+        Object.assign(next, {
+          theme: state.theme,
+          lowCounts: state.lowCounts,
+          vision: clone(state.vision),
+          reverse: clone(state.reverse),
+          milestone: state.milestone,
+          ideas: clone(state.ideas.filter(x => x.status === '納入下一輪')),
+          archives
+        });
+        state = next;
+        openGoals.clear();
+        msg('本輪已封存，歡迎展開新一輪 12 週！');
+      }
+      break;
+    default:
+      return;
+  }
+
+  save();
+  render();
+  if (action === 'tab' || action === 'calendarWeek' || action === 'parking') {
+    document.getElementById('panel')?.classList.add('tab-enter');
+  }
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && promptState.open) {
+    promptState.open = false;
+    renderPromptModal();
+    return;
+  }
+  if (e.target.getAttribute('role') !== 'tab' || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+  e.preventDefault();
+  state.tab = e.key === 'Home' ? 0 : e.key === 'End' ? 5 : (state.tab + (e.key === 'ArrowRight' ? 1 : 5)) % 6;
+  save();
+  render();
+  document.getElementById('tab' + state.tab)?.focus();
+});
+
+render();
+save();
+</script>
+</body>
+</html>
